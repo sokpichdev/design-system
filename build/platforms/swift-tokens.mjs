@@ -117,6 +117,21 @@ ${assigns}
     /// All generated themes keyed by name.
     public static let all: [String: DSColorTheme] = [${themes}]
 
+    /// Copy of this theme with some colors replaced; omitted arguments keep their current value.
+    ///
+    /// \`\`\`swift
+    /// let brandLight = DSColorTheme.light.with(name: "brand-light", actionPrimaryDefault: DSRGBA(0x7C3AEDFF))
+    /// \`\`\`
+    public func with(
+        name: String? = nil,
+${tokens.map((t) => `        ${swiftIdent(memberName(t))}: DSRGBA? = nil`).join(',\n')}
+    ) -> DSColorTheme {
+        DSColorTheme(
+            name: name ?? self.name,
+${tokens.map((t) => `            ${memberName(t)}: ${swiftIdent(memberName(t))} ?? self.${memberName(t)}`).join(',\n')}
+        )
+    }
+
     /// Every color of this theme with its token name, in declaration order (for catalogs, debugging, snapshots).
     public var allColors: [(name: String, value: DSRGBA)] {
         [

@@ -29,6 +29,9 @@ Token reference: https://github.com/sokpichdev/design-system/blob/main/docs/TOKE
 - Text must use a typography token so it scales with Dynamic Type / text scaling.
 - Interactive elements must be at least `size.touchTarget.min` (44 pt).
 - Colors adapt to dark mode automatically; never branch on light/dark yourself.
+- Brand colors are set in ONE place at app launch (`DSColorTheme.configure(light:dark:)` on iOS,
+  `DSTheme.fromColors(DSColors.light.copyWith(...), ...)` on Flutter). UI code still uses only `Color.ds.*` /
+  `UIColor.ds.*` / `context.dsColors.*`. Never hard-code a brand color in a screen.
 
 ### Choosing tokens
 - Backgrounds: `bgPrimary` (screen), `bgSecondary` (cards, grouped), `bgTertiary` (nested), `bgOverlay` (scrims)

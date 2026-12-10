@@ -24,13 +24,19 @@ public struct DSSwiftUIColors: Sendable {
     public let light: DSColorTheme
     public let dark: DSColorTheme
 
-    /// Pass different themes here to support additional brands later.
+    /// Colors for a specific pair of themes. To change what `.ds` returns app-wide, use
+    /// `DSColorTheme.configure(light:dark:)` instead.
     public init(light: DSColorTheme = .light, dark: DSColorTheme = .dark) {
         self.light = light
         self.dark = dark
     }
 
-    public static let standard = DSSwiftUIColors()
+    /// The app-wide palette behind `.ds`: the built-in themes, or whatever was passed to
+    /// `DSColorTheme.configure(light:dark:)`.
+    public static var standard: DSSwiftUIColors {
+        let themes = DSColorTheme.configured
+        return DSSwiftUIColors(light: themes.light, dark: themes.dark)
+    }
 
     /// Dynamic color for any `DSColorTheme` key path.
     public func color(_ keyPath: KeyPath<DSColorTheme, DSRGBA>) -> Color {

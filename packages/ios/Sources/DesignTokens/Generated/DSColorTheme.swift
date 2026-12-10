@@ -109,6 +109,77 @@ public struct DSColorTheme: Sendable, Hashable {
     /// All generated themes keyed by name.
     public static let all: [String: DSColorTheme] = ["light": .light, "dark": .dark]
 
+    /// Copy of this theme with some colors replaced; omitted arguments keep their current value.
+    ///
+    /// ```swift
+    /// let brandLight = DSColorTheme.light.with(name: "brand-light", actionPrimaryDefault: DSRGBA(0x7C3AEDFF))
+    /// ```
+    public func with(
+        name: String? = nil,
+        bgPrimary: DSRGBA? = nil,
+        bgSecondary: DSRGBA? = nil,
+        bgTertiary: DSRGBA? = nil,
+        bgInverse: DSRGBA? = nil,
+        bgOverlay: DSRGBA? = nil,
+        textPrimary: DSRGBA? = nil,
+        textSecondary: DSRGBA? = nil,
+        textTertiary: DSRGBA? = nil,
+        textDisabled: DSRGBA? = nil,
+        textInverse: DSRGBA? = nil,
+        textOnAction: DSRGBA? = nil,
+        textLink: DSRGBA? = nil,
+        borderSubtle: DSRGBA? = nil,
+        borderDefault: DSRGBA? = nil,
+        borderStrong: DSRGBA? = nil,
+        borderFocus: DSRGBA? = nil,
+        actionPrimaryDefault: DSRGBA? = nil,
+        actionPrimaryPressed: DSRGBA? = nil,
+        actionPrimaryDisabled: DSRGBA? = nil,
+        actionSecondaryDefault: DSRGBA? = nil,
+        actionSecondaryPressed: DSRGBA? = nil,
+        actionSecondaryDisabled: DSRGBA? = nil,
+        actionDangerDefault: DSRGBA? = nil,
+        actionDangerPressed: DSRGBA? = nil,
+        actionDangerDisabled: DSRGBA? = nil,
+        feedbackSuccess: DSRGBA? = nil,
+        feedbackWarning: DSRGBA? = nil,
+        feedbackError: DSRGBA? = nil,
+        feedbackInfo: DSRGBA? = nil
+    ) -> DSColorTheme {
+        DSColorTheme(
+            name: name ?? self.name,
+            bgPrimary: bgPrimary ?? self.bgPrimary,
+            bgSecondary: bgSecondary ?? self.bgSecondary,
+            bgTertiary: bgTertiary ?? self.bgTertiary,
+            bgInverse: bgInverse ?? self.bgInverse,
+            bgOverlay: bgOverlay ?? self.bgOverlay,
+            textPrimary: textPrimary ?? self.textPrimary,
+            textSecondary: textSecondary ?? self.textSecondary,
+            textTertiary: textTertiary ?? self.textTertiary,
+            textDisabled: textDisabled ?? self.textDisabled,
+            textInverse: textInverse ?? self.textInverse,
+            textOnAction: textOnAction ?? self.textOnAction,
+            textLink: textLink ?? self.textLink,
+            borderSubtle: borderSubtle ?? self.borderSubtle,
+            borderDefault: borderDefault ?? self.borderDefault,
+            borderStrong: borderStrong ?? self.borderStrong,
+            borderFocus: borderFocus ?? self.borderFocus,
+            actionPrimaryDefault: actionPrimaryDefault ?? self.actionPrimaryDefault,
+            actionPrimaryPressed: actionPrimaryPressed ?? self.actionPrimaryPressed,
+            actionPrimaryDisabled: actionPrimaryDisabled ?? self.actionPrimaryDisabled,
+            actionSecondaryDefault: actionSecondaryDefault ?? self.actionSecondaryDefault,
+            actionSecondaryPressed: actionSecondaryPressed ?? self.actionSecondaryPressed,
+            actionSecondaryDisabled: actionSecondaryDisabled ?? self.actionSecondaryDisabled,
+            actionDangerDefault: actionDangerDefault ?? self.actionDangerDefault,
+            actionDangerPressed: actionDangerPressed ?? self.actionDangerPressed,
+            actionDangerDisabled: actionDangerDisabled ?? self.actionDangerDisabled,
+            feedbackSuccess: feedbackSuccess ?? self.feedbackSuccess,
+            feedbackWarning: feedbackWarning ?? self.feedbackWarning,
+            feedbackError: feedbackError ?? self.feedbackError,
+            feedbackInfo: feedbackInfo ?? self.feedbackInfo
+        )
+    }
+
     /// Every color of this theme with its token name, in declaration order (for catalogs, debugging, snapshots).
     public var allColors: [(name: String, value: DSRGBA)] {
         [

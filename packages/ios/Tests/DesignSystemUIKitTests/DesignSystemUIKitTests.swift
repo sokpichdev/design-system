@@ -22,6 +22,20 @@ struct UIKitLayerTests {
         #expect(light == UIColor(DSColorTheme.light.bgPrimary))
     }
 
+    /// Same palette as the SwiftUI test, so the shared configuration never conflicts; no reset needed.
+    @Test func configureChangesUIColorDs() {
+        let lightBrand = DSRGBA(0x7C3AEDFF), darkBrand = DSRGBA(0xA78BFAFF)
+        DSColorTheme.configure(
+            light: .light.with(actionPrimaryDefault: lightBrand),
+            dark: .dark.with(actionPrimaryDefault: darkBrand)
+        )
+        let color = UIColor.ds.actionPrimaryDefault
+        let light = color.resolvedColor(with: UITraitCollection(userInterfaceStyle: .light))
+        let dark = color.resolvedColor(with: UITraitCollection(userInterfaceStyle: .dark))
+        #expect(light == UIColor(lightBrand))
+        #expect(dark == UIColor(darkBrand))
+    }
+
     @Test func fontScalesWithDynamicType() {
         let normal = UIFont.ds(.bodyMd, compatibleWith: UITraitCollection(preferredContentSizeCategory: .large))
         let big = UIFont.ds(.bodyMd, compatibleWith: UITraitCollection(preferredContentSizeCategory: .accessibilityExtraLarge))

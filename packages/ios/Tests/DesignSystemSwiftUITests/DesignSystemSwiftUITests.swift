@@ -27,6 +27,29 @@ struct SwiftUILayerTests {
         #expect(abs(Double(dark.red) - DSColorTheme.dark.bgPrimary.red) < 0.01)
     }
 
+    /// Changes only `actionPrimaryDefault`, which no other test reads through `.ds`. The UIKit test
+    /// configures the identical palette, so parallel runs stay deterministic without a reset.
+    @Test func configureChangesColorDs() {
+        guard #available(iOS 17, macOS 14, *) else { return }
+        let lightBrand = DSRGBA(0x7C3AEDFF), darkBrand = DSRGBA(0xA78BFAFF)
+        DSColorTheme.configure(
+            light: .light.with(actionPrimaryDefault: lightBrand),
+            dark: .dark.with(actionPrimaryDefault: darkBrand)
+        )
+        var lightEnv = EnvironmentValues()
+        lightEnv.colorScheme = .light
+        var darkEnv = EnvironmentValues()
+        darkEnv.colorScheme = .dark
+
+        let light = Color.ds.actionPrimaryDefault.resolve(in: lightEnv)
+        let dark = Color.ds.actionPrimaryDefault.resolve(in: darkEnv)
+        #expect(abs(Double(light.red) - lightBrand.red) < 0.01)
+        #expect(abs(Double(light.blue) - lightBrand.blue) < 0.01)
+        #expect(abs(Double(dark.red) - darkBrand.red) < 0.01)
+        // Untouched tokens keep the defaults.
+        #expect(Color.ds.light.textPrimary == DSColorTheme.light.textPrimary)
+    }
+
     @Test func customThemesCanBeInjected() {
         let colors = DSSwiftUIColors(light: .dark, dark: .dark)
         #expect(colors.light == DSColorTheme.dark)
