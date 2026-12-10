@@ -1,0 +1,27 @@
+name: design_system
+description: Design tokens and Flutter theme for the mobile design system (generated from tokens/ in the repo root).
+version: 0.1.0
+publish_to: none
+repository: https://example.com/your-org/design-system # TODO: set once the remote exists
+
+environment:
+  sdk: ^3.8.0
+  flutter: ">=3.32.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  # Custom fonts: add files under fonts/, set core.font.family.* in tokens, rebuild, then declare them here, e.g.
+  # fonts:
+  #   - family: Inter
+  #     fonts:
+  #       - asset: fonts/Inter-Regular.ttf
+  #       - asset: fonts/Inter-SemiBold.ttf
+  #         weight: 600
