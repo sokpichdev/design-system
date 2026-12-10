@@ -1,157 +1,280 @@
 # design-system
 
-Single source of truth for our mobile design tokens — spacing, sizes, radius, colors, typography,
-elevation, motion — generated for **SwiftUI**, **UIKit** and **Flutter** from one set of
-[W3C DTCG](https://www.designtokens.org/) JSON files. React Native and Jetpack Compose / Android Views
-can be added later by adding one build module and one package folder ([guide](docs/ADDING_A_PLATFORM.md)).
+[![CI](https://github.com/sokpichdev/design-system/actions/workflows/ci.yml/badge.svg)](https://github.com/sokpichdev/design-system/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![iOS 15+](https://img.shields.io/badge/iOS-15%2B-black)
+![Flutter 3.32+](https://img.shields.io/badge/Flutter-3.32%2B-02569B)
 
-```
-tokens/                     ← edit these (DTCG JSON)
-  core/                     ← primitives: palette, space scale, radii, font sizes … (INTERNAL, brand values live here)
-  semantic/                 ← meaning: color.text.primary, spacing.screen, typography.body.md … (what apps use)
-  themes/light|dark/        ← per-theme overrides of semantic colors
-build/                      ← Style Dictionary 5 build (Node ESM)
-  build.mjs                 ← loops themes × platforms
-  platforms/<platform>.mjs  ← one self-contained module per target (+ index.mjs registry)
-Package.swift               ← SwiftPM manifest (must be at repo root)
-packages/
-  ios/Sources/              ← DesignTokens, DesignSystemSwiftUI, DesignSystemUIKit (+ Generated/ dirs)
-  flutter/                  ← Dart package `design_system`
-  react-native/  android/   ← reserved placeholders
-```
+Design tokens for mobile apps — **colors, spacing, sizes, radius, typography, elevation, motion** — for
+**SwiftUI**, **UIKit** and **Flutter**, generated from one shared source so every platform looks the same.
 
-## Token tiers
+- 🎨 Semantic names (`textPrimary`, `spacing.md`, `bodyMd`) instead of magic numbers
+- 🌗 Light & dark mode built in — colors switch automatically
+- 🔠 Dynamic Type on iOS, Material 3 theme on Flutter
+- ♿ Default palette meets WCAG AA contrast (checked by tests)
+- 📦 Plain Swift Package / Dart package — no Node or build step needed to use it
 
-| Tier | Example | Who uses it |
-| --- | --- | --- |
-| **core** | `core.color.blue.600`, `core.space.16` | Only semantic tokens. Exported (`DSCore`) but **internal** — may change any time. |
-| **semantic** | `color.action.primary.default`, `spacing.md`, `typography.body.md` | **Apps.** Stable public API. |
-| **themes** | `themes/dark` overrides `color.bg.primary` | Resolved automatically (dynamic colors / `ThemeExtension`). |
+> **Status:** `0.x` — the default palette is a neutral placeholder (blue primary, gray neutrals, system font).
+> Token *names* are the stable part; values may still change in minor releases until `1.0`.
 
-Rules enforced by the build:
-- Semantic & theme tokens must be **references** (`{core.x.y}`), never literals → brand values exist only in `tokens/core`.
-- A theme may only **override** semantic tokens, not add/remove them.
-- Generated files start with `DO NOT EDIT – generated`; they are committed so apps need no Node toolchain.
+**Contents:** [Install](#install) · [SwiftUI](#swiftui) · [UIKit](#uikit) · [Flutter](#flutter) ·
+[Available tokens](#available-tokens) · [Dark mode](#dark-mode) · [Fonts](#custom-fonts) · [Versioning](#versioning) · [FAQ](#faq)
 
-Future **brands**: add `tokens/brands/<brand>/{core,themes/<theme>}/` — `build/config.mjs#layersFor` already
-defines the layer order (core → brand core → semantic → theme → brand theme); the generated
-`DSColorTheme` / `DSColors` types accept any theme instance.
-
-### Naming in code
-Token path minus its category, camelCased, inside a `DS<Category>` type:
-`spacing.stack.md` → `DSSpacing.stackMd` · `typography.title.lg` → `DSTypography.titleLg` ·
-`color.action.primary.pressed` → `Color.ds.actionPrimaryPressed` / `DSColors.actionPrimaryPressed`.
+---
 
 ## Install
 
-### iOS — Swift Package Manager (iOS 15+)
-Xcode ▸ *File ▸ Add Package Dependencies…* → repo URL, *Up to Next Major* from `0.1.0`, or:
+### iOS (Swift Package Manager)
+
+**Xcode:** *File ▸ Add Package Dependencies…* → paste
+`https://github.com/sokpichdev/design-system` → *Up to Next Major Version* from `0.1.0` →
+add **one** of the libraries to your app target:
+
+| Library | Use when |
+| --- | --- |
+| `DesignSystemSwiftUI` | Your UI is SwiftUI |
+| `DesignSystemUIKit` | Your UI is UIKit |
+| `DesignTokens` | You only need raw values (no UI framework) |
+
+Both UI libraries can be added side by side in mixed apps; each one re-exports `DesignTokens`.
+
+**Package.swift:**
 
 ```swift
-.package(url: "https://github.com/<org>/design-system.git", from: "0.1.0"),
-// target dependencies – pick what you need:
-.product(name: "DesignSystemSwiftUI", package: "design-system"),
-.product(name: "DesignSystemUIKit", package: "design-system"),
-.product(name: "DesignTokens", package: "design-system"), // raw values only
+dependencies: [
+    .package(url: "https://github.com/sokpichdev/design-system.git", from: "0.1.0"),
+],
+targets: [
+    .target(name: "MyApp", dependencies: [
+        .product(name: "DesignSystemSwiftUI", package: "design-system"),
+    ]),
+]
 ```
 
-### Flutter (git dependency)
+Requires iOS 15+, Xcode 16+ (Swift 6 toolchain).
+
+### Flutter
+
 ```yaml
+# pubspec.yaml
 dependencies:
   design_system:
     git:
-      url: https://github.com/<org>/design-system.git
+      url: https://github.com/sokpichdev/design-system.git
       path: packages/flutter
-      ref: v0.1.0
+      ref: v0.1.0   # always pin a tag
 ```
 
-## Usage
+Then `flutter pub get`. Requires Flutter 3.32+ / Dart 3.8+.
 
-### SwiftUI
+---
+
+## SwiftUI
+
 ```swift
-import DesignSystemSwiftUI   // re-exports DesignTokens
+import SwiftUI
+import DesignSystemSwiftUI
 
-Text("Welcome")
-    .dsTextStyle(.titleLg)                 // font + Dynamic Type + line height + tracking
-    .foregroundStyle(Color.ds.textPrimary) // light/dark automatically
-    .dsPadding(.md)
-    .dsPadding(.horizontal, .screen)
-    .background(Color.ds.bgSecondary)
-    .dsCornerRadius(.card)
-    .dsShadow(.sm)
+struct WelcomeCard: View {
+    var body: some View {
+        VStack(alignment: .leading, spacing: DSSpacing.stackMd.value) {
+            Text("Welcome back")
+                .dsTextStyle(.titleLg)                    // font + Dynamic Type + line height
+                .foregroundStyle(Color.ds.textPrimary)    // light/dark automatically
+            Text("Here's what's new today.")
+                .dsTextStyle(.bodyMd)
+                .foregroundStyle(Color.ds.textSecondary)
 
-VStack(spacing: DSSpacing.stackMd.value) { … }
-withAnimation(.ds(.normal)) { … }
+            Button("Continue") {}
+                .dsTextStyle(.label)
+                .foregroundStyle(Color.ds.textOnAction)
+                .frame(maxWidth: .infinity, minHeight: DSSize.buttonHeightMd.value)
+                .background(Color.ds.actionPrimaryDefault)
+                .dsCornerRadius(.control)
+        }
+        .dsPadding(.md)
+        .background(Color.ds.bgSecondary)
+        .dsCornerRadius(.card)
+        .dsShadow(.sm)
+        .dsPadding(.horizontal, .screen)
+    }
+}
 ```
 
-### UIKit
+| API | Example |
+| --- | --- |
+| Colors | `Color.ds.textPrimary`, `Color.ds.feedbackError` |
+| Text style | `.dsTextStyle(.bodyMd)` — scales with Dynamic Type |
+| Font only | `Font.ds(.label)` (fixed size; prefer `.dsTextStyle`) |
+| Padding | `.dsPadding(.md)`, `.dsPadding(.horizontal, .screen)` |
+| Corner radius | `.dsCornerRadius(.card)` (continuous corners) |
+| Shadow | `.dsShadow(.md)` |
+| Touch target | `.dsMinTouchTarget()` (≥ 44 pt) |
+| Insets | `EdgeInsets(ds: .md)`, `EdgeInsets(dsVertical: .sm, horizontal: .screen)` |
+| Animation | `withAnimation(.ds(.normal)) { … }` |
+| Raw number | `DSSpacing.md.value` → `16` |
+
+## UIKit
+
 ```swift
+import UIKit
 import DesignSystemUIKit
 
-label.dsApply(.bodyMd)                       // UIFontMetrics → Dynamic Type
-label.textColor = UIColor.ds.textSecondary   // dynamic via trait collection
-stack.spacing = .ds(.md)
-button.configuration?.dsTitleStyle(.label)
-card.dsCornerRadius(.card); card.dsShadow(.md)
-view.directionalLayoutMargins = NSDirectionalEdgeInsets(dsVertical: .sm, horizontal: .screen)
-let attrs = DSTypography.bodyMd.attributes(color: .ds.textPrimary)
+let title = UILabel()
+title.text = "Welcome back"
+title.dsApply(.titleLg)                    // UIFontMetrics → Dynamic Type, auto-updates
+title.textColor = UIColor.ds.textPrimary   // resolves per trait collection (light/dark)
+title.numberOfLines = 0
+
+let stack = UIStackView(arrangedSubviews: [title])
+stack.axis = .vertical
+stack.spacing = .ds(.stackMd)
+stack.directionalLayoutMargins = NSDirectionalEdgeInsets(ds: .md)
+stack.isLayoutMarginsRelativeArrangement = true
+
+let card = UIView()
+card.backgroundColor = UIColor.ds.bgSecondary
+card.dsCornerRadius(.card)
+card.dsShadow(.sm)
+
+var config = UIButton.Configuration.filled()
+config.title = "Continue"
+config.baseBackgroundColor = UIColor.ds.actionPrimaryDefault
+config.baseForegroundColor = UIColor.ds.textOnAction
+config.dsTitleStyle(.label)
 ```
 
-### Flutter
+| API | Example |
+| --- | --- |
+| Colors | `UIColor.ds.textPrimary` (dynamic) |
+| Fonts | `UIFont.ds(.bodyMd)` (scaled), `label.dsApply(.bodyMd)` |
+| Attributed text | `DSTypography.bodyMd.attributes(color: .ds.textPrimary)` — includes line height & kerning |
+| Constants | `.ds(.md)` (spacing), `.dsSize(.iconMd)`, `.dsRadius(.card)` — all `CGFloat` |
+| Insets | `UIEdgeInsets(ds: .md)`, `NSDirectionalEdgeInsets(dsVertical: .sm, horizontal: .screen)` |
+| Layers | `view.dsCornerRadius(.card)`, `view.dsShadow(.md)` |
+
+## Flutter
+
 ```dart
 import 'package:design_system/design_system.dart';
+import 'package:flutter/material.dart';
 
-MaterialApp(theme: DSTheme.light(), darkTheme: DSTheme.dark());
+void main() => runApp(MaterialApp(
+      theme: DSTheme.light(),
+      darkTheme: DSTheme.dark(),   // follows the system setting
+      home: const HomePage(),
+    ));
 
-final colors = context.dsColors;            // == Theme.of(context).extension<DSColors>()!
-Padding(
-  padding: const EdgeInsets.all(DSSpacing.md),
-  child: Text('Hi', style: DSTypography.bodyMd.copyWith(color: colors.textPrimary)),
-);
-Container(decoration: BoxDecoration(
-  borderRadius: BorderRadius.circular(DSRadius.card), boxShadow: DSElevation.sm));
+class HomePage extends StatelessWidget {
+  const HomePage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.dsColors; // = Theme.of(context).extension<DSColors>()!
+    return Scaffold(
+      body: Padding(
+        padding: const EdgeInsets.all(DSSpacing.screen),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text('Welcome back', style: DSTypography.titleLg.copyWith(color: colors.textPrimary)),
+            const SizedBox(height: DSSpacing.stackMd),
+            Text("Here's what's new today.", style: DSTypography.bodyMd.copyWith(color: colors.textSecondary)),
+            const SizedBox(height: DSSpacing.section),
+            FilledButton(onPressed: () {}, child: const Text('Continue')), // already themed
+          ],
+        ),
+      ),
+    );
+  }
+}
 ```
-See [`packages/flutter/example`](packages/flutter/example).
 
-### Custom fonts
-Tokens use `"System"` (SF Pro / Roboto) until brand fonts exist. To switch: set `core.font.family.*`, rebuild, then
-- iOS: drop files into `packages/ios/Sources/DesignSystemFonts/Resources/Fonts` (`<Family>-<Weight>` PostScript names) and call `DSFonts.registerBundledFonts()` at launch;
-- Flutter: add files under `packages/flutter/fonts/` and declare them in `pubspec.yaml`.
+| API | Example |
+| --- | --- |
+| Theme | `DSTheme.light()`, `DSTheme.dark()` → `ThemeData` (ColorScheme, TextTheme, buttons, inputs, cards) |
+| Colors | `context.dsColors.textPrimary` or `Theme.of(context).extension<DSColors>()!` |
+| Text styles | `DSTypography.bodyMd` (`TextStyle`) |
+| Spacing / sizes | `DSSpacing.md`, `DSSize.iconMd`, `DSRadius.card`, `DSBorderWidth.regular` (`double`) |
+| Shadows | `DSElevation.sm` (`List<BoxShadow>`) |
+| Durations | `DSDuration.normal` (`Duration`) |
+| Already have a theme? | `myTheme.copyWith(extensions: [DSColors.light])` |
 
-## Developing
+A runnable demo lives in [`packages/flutter/example`](packages/flutter/example).
 
-```sh
-npm install
-npm run build     # tokens → Swift + Dart
-npm run check     # rebuild; fails if generated files differ from git (CI runs this)
-npm run clean     # delete generated dirs
-swift build && swift test
-cd packages/flutter && flutter pub get && flutter analyze && flutter test
+---
+
+## Available tokens
+
+Full list with values: **[docs/TOKENS.md](docs/TOKENS.md)** (generated, always up to date). Overview:
+
+| Group | Tokens |
+| --- | --- |
+| Colors – background | `bgPrimary` `bgSecondary` `bgTertiary` `bgInverse` `bgOverlay` |
+| Colors – text | `textPrimary` `textSecondary` `textTertiary` `textDisabled` `textInverse` `textOnAction` `textLink` |
+| Colors – border | `borderSubtle` `borderDefault` `borderStrong` `borderFocus` |
+| Colors – action | `action{Primary,Secondary,Danger}{Default,Pressed,Disabled}` |
+| Colors – feedback | `feedbackSuccess` `feedbackWarning` `feedbackError` `feedbackInfo` |
+| Spacing | `none` 0 · `xxs` 2 · `xs` 4 · `sm` 8 · `md` 16 · `lg` 24 · `xl` 32 · `xxl` 48 · `xxxl` 64 · `screen` 16 · `section` 32 · `stackSm/Md/Lg` 8/12/16 · `inlineSm/Md/Lg` 4/8/12 |
+| Size | `iconSm/Md/Lg` 16/24/32 · `touchTargetMin` 44 · `buttonHeightSm/Md/Lg` 32/44/52 |
+| Radius | `none` `xs` `sm` `md` `lg` `xl` `full` · `control` 8 · `card` 12 · `sheet` 16 |
+| Typography | `display` `titleLg` `titleMd` `titleSm` `bodyLg` `bodyMd` `bodySm` `label` `caption` |
+| Other | `DSBorderWidth` · `DSOpacity` (`disabled` `pressed` `hover`) · `DSElevation` (`none` `sm` `md` `lg`) · `DSDuration` (`instant` `fast` `normal` `slow`) |
+
+Names are identical on every platform. Use **semantic** tokens only — `DSCore` holds the raw palette and
+scales used internally and may change without notice.
+
+## Dark mode
+
+Nothing to configure:
+- **SwiftUI / UIKit** — `Color.ds.*` / `UIColor.ds.*` are dynamic and follow the system or any
+  `.preferredColorScheme` / `overrideUserInterfaceStyle` you set.
+- **Flutter** — pass both `theme: DSTheme.light()` and `darkTheme: DSTheme.dark()`; `context.dsColors`
+  returns the active set. Force one with `themeMode: ThemeMode.dark`.
+
+Need the raw values of one theme (e.g. for a widget or a chart)? `DSColorTheme.dark.bgPrimary` (Swift) or
+`DSColors.dark.bgPrimary` (Flutter).
+
+## Custom fonts
+
+Out of the box everything uses the **system font** (SF Pro on iOS, Roboto on Android) with the sizes,
+weights and line heights from the tokens. Brand fonts can be added later without any code change in your
+app — on iOS just call this once at launch:
+
+```swift
+DSFonts.registerBundledFonts() // no-op while the system font is used
 ```
-
-Edit **only** `tokens/**/*.json` (and hand-written code outside `Generated/` / `lib/src/tokens/`), run
-`npm run build`, commit tokens + generated files together.
 
 ## Versioning
 
-One semver tag (`vX.Y.Z`) versions **all** platforms. SwiftPM reads the tag; Flutter uses it as `ref`.
+One version number covers every platform. Releases follow [SemVer](https://semver.org/):
 
-| Change | Bump |
+| Release | What it means for you |
 | --- | --- |
-| Rename or remove a semantic token, change a type, raise min OS | **MAJOR** |
-| Add a token / category / theme / platform helper | **MINOR** |
-| Tweak a value (color hex, size), fix generator output without API change | **PATCH** |
+| **Patch** `0.1.x` | Values tweaked (a color, a size). No code changes. |
+| **Minor** `0.x.0` | New tokens or helpers. No code changes. |
+| **Major** `x.0.0` | Tokens renamed or removed. See [CHANGELOG.md](CHANGELOG.md) for the migration. |
 
-Core tokens are internal: renaming them is only MAJOR if a semantic token's *value* changes accordingly.
+Pin a tag (`from: "0.1.0"` in SwiftPM, `ref: v0.1.0` in Flutter) and upgrade deliberately.
+Before `1.0`, treat minor releases as potentially visual-changing.
 
-Release:
-```sh
-npm run version:set -- 1.2.0    # updates package.json + pubspec.yaml
-# update CHANGELOG.md, commit
-git tag v1.2.0 && git push --follow-tags   # CI verifies versions & creates the GitHub release
-```
+## FAQ
 
-## Docs
-- [Adding a platform](docs/ADDING_A_PLATFORM.md)
-- [Migrating an existing app](docs/MIGRATION.md)
-- [Changelog](CHANGELOG.md)
+**Can I adopt this gradually in an existing app?** Yes — it doesn't touch anything until you use a token.
+See [docs/MIGRATION.md](docs/MIGRATION.md) for a screen-by-screen approach.
+
+**A value I need doesn't exist.** Open an issue describing the use case. Please avoid reaching into `DSCore`.
+
+**Can I use my own brand colors?** Fork the repo and change the values in `tokens/core/` — all platforms
+regenerate from them (see [CONTRIBUTING.md](CONTRIBUTING.md)). Built-in multi-brand support is planned.
+
+**Android (Compose / XML) or React Native?** Planned; the build is designed for it
+([docs/ADDING_A_PLATFORM.md](docs/ADDING_A_PLATFORM.md)). Contributions welcome.
+
+## Contributing
+
+Bug reports, token requests and PRs are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## License
+
+[MIT](LICENSE)
