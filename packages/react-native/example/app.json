@@ -1,0 +1,22 @@
+{
+  "expo": {
+    "name": "DS Catalog",
+    "slug": "design-system-react-native-example",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.example.designsystem.rnexample"
+    },
+    "android": {
+      "package": "com.example.designsystem.rnexample"
+    },
+    "plugins": [
+      "expo-status-bar"
+    ],
+    "experiments": {
+      "tsconfigPaths": false
+    }
+  }
+}

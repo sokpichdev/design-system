@@ -84,12 +84,21 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: packages/react-native/package-lock.json
+          cache-dependency-path: |
+            packages/react-native/package-lock.json
+            packages/react-native/example/package-lock.json
       - run: npm ci
       - run: npm run typecheck
       - run: npm test
       - name: npm pack (builds lib/)
         run: npm pack --dry-run
+      - name: Example app (typecheck, test, Metro bundle for iOS + Android)
+        working-directory: packages/react-native/example
+        run: |
+          npm ci
+          npm run typecheck
+          npm test
+          npm run bundle
 
   release:
     name: Release
