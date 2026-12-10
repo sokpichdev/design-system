@@ -116,6 +116,13 @@ ${assigns}
 
     /// All generated themes keyed by name.
     public static let all: [String: DSColorTheme] = [${themes}]
+
+    /// Every color of this theme with its token name, in declaration order (for catalogs, debugging, snapshots).
+    public var allColors: [(name: String, value: DSRGBA)] {
+        [
+${tokens.map((t) => `            (${swiftString(memberName(t))}, ${swiftIdent(memberName(t))}),`).join('\n')}
+        ]
+    }
 }
 `;
   },

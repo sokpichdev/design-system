@@ -14,4 +14,17 @@ abstract final class DSTypography {
   static const TextStyle bodySm = TextStyle(fontSize: 14, fontWeight: FontWeight.w400, height: 1.4286, letterSpacing: 0, leadingDistribution: TextLeadingDistribution.even);
   static const TextStyle label = TextStyle(fontSize: 14, fontWeight: FontWeight.w500, height: 1.4286, letterSpacing: 0, leadingDistribution: TextLeadingDistribution.even);
   static const TextStyle caption = TextStyle(fontSize: 12, fontWeight: FontWeight.w400, height: 1.3333, letterSpacing: 0.5, leadingDistribution: TextLeadingDistribution.even);
+
+  /// Every `typography` token by name, in declaration order.
+  static const Map<String, TextStyle> all = <String, TextStyle>{
+    'display': display,
+    'titleLg': titleLg,
+    'titleMd': titleMd,
+    'titleSm': titleSm,
+    'bodyLg': bodyLg,
+    'bodyMd': bodyMd,
+    'bodySm': bodySm,
+    'label': label,
+    'caption': caption,
+  };
 }

@@ -59,6 +59,14 @@ struct ThemeTests {
         #expect(DSColorTheme.light.actionPrimaryDefault == DSColorTheme.dark.actionPrimaryDefault)
     }
 
+    @Test func allColorsListsEveryColorInOrder() {
+        let light = DSColorTheme.light.allColors
+        #expect(light.first?.name == "bgPrimary")
+        #expect(light.first?.value == DSColorTheme.light.bgPrimary)
+        #expect(Set(light.map(\.name)).count == light.count)
+        #expect(light.map(\.name) == DSColorTheme.dark.allColors.map(\.name))
+    }
+
     @Test func allThemesRegistered() {
         #expect(Set(DSColorTheme.all.keys) == ["light", "dark"])
     }

@@ -9,4 +9,12 @@ abstract final class DSElevation {
   static const List<BoxShadow> sm = <BoxShadow>[BoxShadow(color: Color(0x1A000000), offset: Offset(0, 1), blurRadius: 2, spreadRadius: 0)];
   static const List<BoxShadow> md = <BoxShadow>[BoxShadow(color: Color(0x1F000000), offset: Offset(0, 4), blurRadius: 8, spreadRadius: 0)];
   static const List<BoxShadow> lg = <BoxShadow>[BoxShadow(color: Color(0x29000000), offset: Offset(0, 8), blurRadius: 24, spreadRadius: 0)];
+
+  /// Every `elevation` token by name, in declaration order.
+  static const Map<String, List<BoxShadow>> all = <String, List<BoxShadow>>{
+    'none': none,
+    'sm': sm,
+    'md': md,
+    'lg': lg,
+  };
 }

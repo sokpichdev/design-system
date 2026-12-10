@@ -7,4 +7,12 @@ abstract final class DSDuration {
   static const Duration fast = Duration(microseconds: 100000);
   static const Duration normal = Duration(microseconds: 200000);
   static const Duration slow = Duration(microseconds: 300000);
+
+  /// Every `duration` token by name, in declaration order.
+  static const Map<String, Duration> all = <String, Duration>{
+    'instant': instant,
+    'fast': fast,
+    'normal': normal,
+    'slow': slow,
+  };
 }

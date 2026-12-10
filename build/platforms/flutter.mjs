@@ -68,11 +68,17 @@ ${dictionary.allTokens.filter(isCore).map(field).join('\n')}
   'flutter/category': ({ dictionary, options }) => {
     const tokens = dictionary.allTokens.filter((t) => isUnthemedSemantic(t) && t.path[0] === options.category);
     categoryType(options.category, tokens);
+    const type = dartType(tokens[0])[0];
     return `${header()}
 
 ${imports(tokens)}/// Semantic \`${options.category}\` tokens.
 abstract final class DS${pascal(options.category)} {
 ${tokens.map(field).join('\n')}
+
+  /// Every \`${options.category}\` token by name, in declaration order.
+  static const Map<String, ${type}> all = <String, ${type}>{
+${tokens.map((t) => `    ${dartString(memberName(t))}: ${ident(memberName(t))},`).join('\n')}
+  };
 }
 `;
   },
@@ -104,6 +110,11 @@ ${options.themes.map((th) => `  /// \`${th}\` theme.\n  static const DSColors ${
   static DSColors of(BuildContext context) => Theme.of(context).extension<DSColors>() ?? light;
 
 ${tokens.map((t) => `${docLine(t)}  final Color ${n(t)};`).join('\n')}
+
+  /// Every color by token name, in declaration order (for catalogs, debugging, snapshots).
+  Map<String, Color> toMap() => <String, Color>{
+${tokens.map((t) => `    ${dartString(memberName(t))}: ${n(t)},`).join('\n')}
+  };
 
   @override
   DSColors copyWith({

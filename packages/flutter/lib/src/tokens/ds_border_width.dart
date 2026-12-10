@@ -7,4 +7,12 @@ abstract final class DSBorderWidth {
   static const double regular = 1;
   static const double strong = 2;
   static const double focus = 2;
+
+  /// Every `borderWidth` token by name, in declaration order.
+  static const Map<String, double> all = <String, double>{
+    'hairline': hairline,
+    'regular': regular,
+    'strong': strong,
+    'focus': focus,
+  };
 }

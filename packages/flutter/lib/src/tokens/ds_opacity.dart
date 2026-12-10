@@ -6,4 +6,11 @@ abstract final class DSOpacity {
   static const double disabled = 0.38;
   static const double pressed = 0.16;
   static const double hover = 0.08;
+
+  /// Every `opacity` token by name, in declaration order.
+  static const Map<String, double> all = <String, double>{
+    'disabled': disabled,
+    'pressed': pressed,
+    'hover': hover,
+  };
 }

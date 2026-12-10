@@ -90,6 +90,39 @@ class DSColors extends ThemeExtension<DSColors> {
   final Color feedbackError;
   final Color feedbackInfo;
 
+  /// Every color by token name, in declaration order (for catalogs, debugging, snapshots).
+  Map<String, Color> toMap() => <String, Color>{
+    'bgPrimary': bgPrimary,
+    'bgSecondary': bgSecondary,
+    'bgTertiary': bgTertiary,
+    'bgInverse': bgInverse,
+    'bgOverlay': bgOverlay,
+    'textPrimary': textPrimary,
+    'textSecondary': textSecondary,
+    'textTertiary': textTertiary,
+    'textDisabled': textDisabled,
+    'textInverse': textInverse,
+    'textOnAction': textOnAction,
+    'textLink': textLink,
+    'borderSubtle': borderSubtle,
+    'borderDefault': borderDefault,
+    'borderStrong': borderStrong,
+    'borderFocus': borderFocus,
+    'actionPrimaryDefault': actionPrimaryDefault,
+    'actionPrimaryPressed': actionPrimaryPressed,
+    'actionPrimaryDisabled': actionPrimaryDisabled,
+    'actionSecondaryDefault': actionSecondaryDefault,
+    'actionSecondaryPressed': actionSecondaryPressed,
+    'actionSecondaryDisabled': actionSecondaryDisabled,
+    'actionDangerDefault': actionDangerDefault,
+    'actionDangerPressed': actionDangerPressed,
+    'actionDangerDisabled': actionDangerDisabled,
+    'feedbackSuccess': feedbackSuccess,
+    'feedbackWarning': feedbackWarning,
+    'feedbackError': feedbackError,
+    'feedbackInfo': feedbackInfo,
+  };
+
   @override
   DSColors copyWith({
     Color? bgPrimary,

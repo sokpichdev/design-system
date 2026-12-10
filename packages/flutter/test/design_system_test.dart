@@ -49,6 +49,18 @@ void main() {
       expect(DSColors.light.lerp(DSColors.dark, 1).bgPrimary, DSColors.dark.bgPrimary);
     });
 
+    test('toMap lists every color by token name', () {
+      final m = DSColors.light.toMap();
+      expect(m['bgPrimary'], DSColors.light.bgPrimary);
+      expect(m.keys, DSColors.dark.toMap().keys);
+    });
+
+    test('category classes expose all', () {
+      expect(DSSpacing.all['md'], DSSpacing.md);
+      expect(DSTypography.all.keys.first, 'display');
+      expect(DSElevation.all['sm'], DSElevation.sm);
+    });
+
     test('copyWith overrides one field', () {
       final c = DSColors.light.copyWith(bgPrimary: const Color(0xFF123456));
       expect(c.bgPrimary, const Color(0xFF123456));

@@ -22,4 +22,25 @@ abstract final class DSSpacing {
   static const double inlineSm = 4;
   static const double inlineMd = 8;
   static const double inlineLg = 12;
+
+  /// Every `spacing` token by name, in declaration order.
+  static const Map<String, double> all = <String, double>{
+    'none': none,
+    'xxs': xxs,
+    'xs': xs,
+    'sm': sm,
+    'md': md,
+    'lg': lg,
+    'xl': xl,
+    'xxl': xxl,
+    'xxxl': xxxl,
+    'screen': screen,
+    'section': section,
+    'stackSm': stackSm,
+    'stackMd': stackMd,
+    'stackLg': stackLg,
+    'inlineSm': inlineSm,
+    'inlineMd': inlineMd,
+    'inlineLg': inlineLg,
+  };
 }

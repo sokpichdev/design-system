@@ -11,4 +11,15 @@ abstract final class DSSize {
   static const double buttonHeightSm = 32;
   static const double buttonHeightMd = 44;
   static const double buttonHeightLg = 52;
+
+  /// Every `size` token by name, in declaration order.
+  static const Map<String, double> all = <String, double>{
+    'iconSm': iconSm,
+    'iconMd': iconMd,
+    'iconLg': iconLg,
+    'touchTargetMin': touchTargetMin,
+    'buttonHeightSm': buttonHeightSm,
+    'buttonHeightMd': buttonHeightMd,
+    'buttonHeightLg': buttonHeightLg,
+  };
 }

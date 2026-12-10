@@ -14,4 +14,18 @@ abstract final class DSRadius {
   static const double control = 8;
   static const double card = 12;
   static const double sheet = 16;
+
+  /// Every `radius` token by name, in declaration order.
+  static const Map<String, double> all = <String, double>{
+    'none': none,
+    'xs': xs,
+    'sm': sm,
+    'md': md,
+    'lg': lg,
+    'xl': xl,
+    'full': full,
+    'control': control,
+    'card': card,
+    'sheet': sheet,
+  };
 }

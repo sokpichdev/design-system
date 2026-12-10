@@ -108,4 +108,39 @@ public struct DSColorTheme: Sendable, Hashable {
 
     /// All generated themes keyed by name.
     public static let all: [String: DSColorTheme] = ["light": .light, "dark": .dark]
+
+    /// Every color of this theme with its token name, in declaration order (for catalogs, debugging, snapshots).
+    public var allColors: [(name: String, value: DSRGBA)] {
+        [
+            ("bgPrimary", bgPrimary),
+            ("bgSecondary", bgSecondary),
+            ("bgTertiary", bgTertiary),
+            ("bgInverse", bgInverse),
+            ("bgOverlay", bgOverlay),
+            ("textPrimary", textPrimary),
+            ("textSecondary", textSecondary),
+            ("textTertiary", textTertiary),
+            ("textDisabled", textDisabled),
+            ("textInverse", textInverse),
+            ("textOnAction", textOnAction),
+            ("textLink", textLink),
+            ("borderSubtle", borderSubtle),
+            ("borderDefault", borderDefault),
+            ("borderStrong", borderStrong),
+            ("borderFocus", borderFocus),
+            ("actionPrimaryDefault", actionPrimaryDefault),
+            ("actionPrimaryPressed", actionPrimaryPressed),
+            ("actionPrimaryDisabled", actionPrimaryDisabled),
+            ("actionSecondaryDefault", actionSecondaryDefault),
+            ("actionSecondaryPressed", actionSecondaryPressed),
+            ("actionSecondaryDisabled", actionSecondaryDisabled),
+            ("actionDangerDefault", actionDangerDefault),
+            ("actionDangerPressed", actionDangerPressed),
+            ("actionDangerDisabled", actionDangerDisabled),
+            ("feedbackSuccess", feedbackSuccess),
+            ("feedbackWarning", feedbackWarning),
+            ("feedbackError", feedbackError),
+            ("feedbackInfo", feedbackInfo),
+        ]
+    }
 }
