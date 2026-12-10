@@ -1,0 +1,4 @@
+{
+  "$description": "Light theme. tokens/semantic/color.json already IS the light mapping, so this file only needs entries that should differ from it. Intentionally (almost) empty.",
+  "color": {}
+}

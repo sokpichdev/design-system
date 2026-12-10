@@ -1,0 +1,20 @@
+{
+  "name": "design-system",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Cross-platform mobile design tokens (single source of truth).",
+  "scripts": {
+    "build": "node build/build.mjs",
+    "clean": "node build/clean.mjs",
+    "check": "node build/check.mjs",
+    "version:set": "node build/version.mjs set",
+    "version:check": "node build/version.mjs check"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "style-dictionary": "5.8.0"
+  }
+}

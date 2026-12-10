@@ -1,0 +1,46 @@
+{
+  "typography": {
+    "$type": "typography",
+    "$description": "Composite text styles. $extensions[\"com.designsystem.ios\"].textStyle = the UIFont.TextStyle used for Dynamic Type scaling.",
+    "display": {
+      "$value": { "fontFamily": "{core.font.family.display}", "fontSize": "{core.font.size.800}", "fontWeight": "{core.font.weight.bold}", "lineHeight": "{core.font.lineHeight.700}", "letterSpacing": "{core.font.letterSpacing.tight}" },
+      "$extensions": { "com.designsystem.ios": { "textStyle": "largeTitle" } }
+    },
+    "title": {
+      "lg": {
+        "$value": { "fontFamily": "{core.font.family.display}", "fontSize": "{core.font.size.700}", "fontWeight": "{core.font.weight.bold}", "lineHeight": "{core.font.lineHeight.600}", "letterSpacing": "{core.font.letterSpacing.normal}" },
+        "$extensions": { "com.designsystem.ios": { "textStyle": "title1" } }
+      },
+      "md": {
+        "$value": { "fontFamily": "{core.font.family.base}", "fontSize": "{core.font.size.600}", "fontWeight": "{core.font.weight.semibold}", "lineHeight": "{core.font.lineHeight.500}", "letterSpacing": "{core.font.letterSpacing.normal}" },
+        "$extensions": { "com.designsystem.ios": { "textStyle": "title2" } }
+      },
+      "sm": {
+        "$value": { "fontFamily": "{core.font.family.base}", "fontSize": "{core.font.size.500}", "fontWeight": "{core.font.weight.semibold}", "lineHeight": "{core.font.lineHeight.400}", "letterSpacing": "{core.font.letterSpacing.normal}" },
+        "$extensions": { "com.designsystem.ios": { "textStyle": "title3" } }
+      }
+    },
+    "body": {
+      "lg": {
+        "$value": { "fontFamily": "{core.font.family.base}", "fontSize": "{core.font.size.400}", "fontWeight": "{core.font.weight.regular}", "lineHeight": "{core.font.lineHeight.400}", "letterSpacing": "{core.font.letterSpacing.normal}" },
+        "$extensions": { "com.designsystem.ios": { "textStyle": "body" } }
+      },
+      "md": {
+        "$value": { "fontFamily": "{core.font.family.base}", "fontSize": "{core.font.size.300}", "fontWeight": "{core.font.weight.regular}", "lineHeight": "{core.font.lineHeight.300}", "letterSpacing": "{core.font.letterSpacing.normal}" },
+        "$extensions": { "com.designsystem.ios": { "textStyle": "body" } }
+      },
+      "sm": {
+        "$value": { "fontFamily": "{core.font.family.base}", "fontSize": "{core.font.size.200}", "fontWeight": "{core.font.weight.regular}", "lineHeight": "{core.font.lineHeight.200}", "letterSpacing": "{core.font.letterSpacing.normal}" },
+        "$extensions": { "com.designsystem.ios": { "textStyle": "subheadline" } }
+      }
+    },
+    "label": {
+      "$value": { "fontFamily": "{core.font.family.base}", "fontSize": "{core.font.size.200}", "fontWeight": "{core.font.weight.medium}", "lineHeight": "{core.font.lineHeight.200}", "letterSpacing": "{core.font.letterSpacing.normal}" },
+      "$extensions": { "com.designsystem.ios": { "textStyle": "subheadline" } }
+    },
+    "caption": {
+      "$value": { "fontFamily": "{core.font.family.base}", "fontSize": "{core.font.size.100}", "fontWeight": "{core.font.weight.regular}", "lineHeight": "{core.font.lineHeight.100}", "letterSpacing": "{core.font.letterSpacing.wide}" },
+      "$extensions": { "com.designsystem.ios": { "textStyle": "caption1" } }
+    }
+  }
+}

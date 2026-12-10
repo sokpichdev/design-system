@@ -1,0 +1,46 @@
+{
+  "$description": "Dark theme: overrides of semantic color tokens. Only list what differs from tokens/semantic/color.json. Must only reference core tokens.",
+  "color": {
+    "bg": {
+      "primary":   { "$value": "{core.color.neutral.950}" },
+      "secondary": { "$value": "{core.color.neutral.900}" },
+      "tertiary":  { "$value": "{core.color.neutral.800}" },
+      "inverse":   { "$value": "{core.color.neutral.50}" }
+    },
+    "text": {
+      "primary":   { "$value": "{core.color.neutral.50}" },
+      "secondary": { "$value": "{core.color.neutral.300}" },
+      "tertiary":  { "$value": "{core.color.neutral.400}" },
+      "disabled":  { "$value": "{core.color.neutral.600}" },
+      "inverse":   { "$value": "{core.color.neutral.900}" },
+      "link":      { "$value": "{core.color.blue.400}" }
+    },
+    "border": {
+      "subtle":  { "$value": "{core.color.neutral.900}" },
+      "default": { "$value": "{core.color.neutral.800}" },
+      "strong":  { "$value": "{core.color.neutral.600}" },
+      "focus":   { "$value": "{core.color.blue.400}" }
+    },
+    "action": {
+      "primary": {
+        "pressed":  { "$value": "{core.color.blue.500}" },
+        "disabled": { "$value": "{core.color.neutral.700}" }
+      },
+      "secondary": {
+        "default":  { "$value": "{core.color.neutral.800}" },
+        "pressed":  { "$value": "{core.color.neutral.700}" },
+        "disabled": { "$value": "{core.color.neutral.900}" }
+      },
+      "danger": {
+        "pressed":  { "$value": "{core.color.red.400}" },
+        "disabled": { "$value": "{core.color.neutral.700}" }
+      }
+    },
+    "feedback": {
+      "success": { "$value": "{core.color.green.400}" },
+      "warning": { "$value": "{core.color.amber.400}" },
+      "error":   { "$value": "{core.color.red.400}" },
+      "info":    { "$value": "{core.color.blue.400}" }
+    }
+  }
+}

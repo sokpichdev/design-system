@@ -1,0 +1,47 @@
+{
+  "core": {
+    "font": {
+      "family": {
+        "$type": "fontFamily",
+        "$description": "\"System\" means the platform system font (SF Pro on iOS, Roboto on Android). Replace with a bundled family name, e.g. \"Inter\", once font files are added.",
+        "base":    { "$value": "System" },
+        "display": { "$value": "System" },
+        "mono":    { "$value": "System-Mono" }
+      },
+      "size": {
+        "$type": "dimension",
+        "100": { "$value": "12px" },
+        "200": { "$value": "14px" },
+        "300": { "$value": "16px" },
+        "400": { "$value": "18px" },
+        "500": { "$value": "20px" },
+        "600": { "$value": "24px" },
+        "700": { "$value": "28px" },
+        "800": { "$value": "34px" }
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "regular":  { "$value": 400 },
+        "medium":   { "$value": 500 },
+        "semibold": { "$value": 600 },
+        "bold":     { "$value": 700 }
+      },
+      "lineHeight": {
+        "$type": "dimension",
+        "100": { "$value": "16px" },
+        "200": { "$value": "20px" },
+        "300": { "$value": "24px" },
+        "400": { "$value": "28px" },
+        "500": { "$value": "32px" },
+        "600": { "$value": "36px" },
+        "700": { "$value": "40px" }
+      },
+      "letterSpacing": {
+        "$type": "dimension",
+        "tight":  { "$value": "-0.5px" },
+        "normal": { "$value": "0px" },
+        "wide":   { "$value": "0.5px" }
+      }
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "spacing": {
+    "$type": "dimension",
+    "none": { "$value": "{core.space.0}" },
+    "xxs":  { "$value": "{core.space.2}" },
+    "xs":   { "$value": "{core.space.4}" },
+    "sm":   { "$value": "{core.space.8}" },
+    "md":   { "$value": "{core.space.16}" },
+    "lg":   { "$value": "{core.space.24}" },
+    "xl":   { "$value": "{core.space.32}" },
+    "xxl":  { "$value": "{core.space.48}" },
+    "xxxl": { "$value": "{core.space.64}" },
+    "screen":  { "$value": "{core.space.16}", "$description": "Horizontal margin of a screen's content." },
+    "section": { "$value": "{core.space.32}", "$description": "Vertical gap between screen sections." },
+    "stack": {
+      "$description": "Vertical gap between stacked elements.",
+      "sm": { "$value": "{core.space.8}" },
+      "md": { "$value": "{core.space.12}" },
+      "lg": { "$value": "{core.space.16}" }
+    },
+    "inline": {
+      "$description": "Horizontal gap between inline elements (icon + label, chips).",
+      "sm": { "$value": "{core.space.4}" },
+      "md": { "$value": "{core.space.8}" },
+      "lg": { "$value": "{core.space.12}" }
+    }
+  }
+}

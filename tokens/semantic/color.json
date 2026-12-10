@@ -1,0 +1,51 @@
+{
+  "color": {
+    "$type": "color",
+    "$description": "Semantic colors. Values here are the DEFAULT (light) mapping; tokens/themes/<theme>/ overrides them per theme.",
+    "bg": {
+      "primary":   { "$value": "{core.color.white}", "$description": "Main screen background." },
+      "secondary": { "$value": "{core.color.neutral.50}", "$description": "Grouped / secondary surfaces." },
+      "tertiary":  { "$value": "{core.color.neutral.100}" },
+      "inverse":   { "$value": "{core.color.neutral.900}" },
+      "overlay":   { "$value": "{core.color.scrim}", "$description": "Scrim behind modals / sheets." }
+    },
+    "text": {
+      "primary":   { "$value": "{core.color.neutral.900}" },
+      "secondary": { "$value": "{core.color.neutral.600}" },
+      "tertiary":  { "$value": "{core.color.neutral.500}" },
+      "disabled":  { "$value": "{core.color.neutral.400}" },
+      "inverse":   { "$value": "{core.color.white}" },
+      "onAction":  { "$value": "{core.color.white}", "$description": "Text/icons on primary & danger action backgrounds." },
+      "link":      { "$value": "{core.color.blue.600}" }
+    },
+    "border": {
+      "subtle":  { "$value": "{core.color.neutral.100}" },
+      "default": { "$value": "{core.color.neutral.200}" },
+      "strong":  { "$value": "{core.color.neutral.400}" },
+      "focus":   { "$value": "{core.color.blue.600}" }
+    },
+    "action": {
+      "primary": {
+        "default":  { "$value": "{core.color.blue.600}" },
+        "pressed":  { "$value": "{core.color.blue.700}" },
+        "disabled": { "$value": "{core.color.neutral.300}" }
+      },
+      "secondary": {
+        "default":  { "$value": "{core.color.neutral.100}" },
+        "pressed":  { "$value": "{core.color.neutral.200}" },
+        "disabled": { "$value": "{core.color.neutral.100}" }
+      },
+      "danger": {
+        "default":  { "$value": "{core.color.red.600}" },
+        "pressed":  { "$value": "{core.color.red.700}" },
+        "disabled": { "$value": "{core.color.neutral.300}" }
+      }
+    },
+    "feedback": {
+      "success": { "$value": "{core.color.green.700}", "$description": "Foreground for success text/icons (AA on bg.primary)." },
+      "warning": { "$value": "{core.color.amber.700}" },
+      "error":   { "$value": "{core.color.red.600}" },
+      "info":    { "$value": "{core.color.blue.700}" }
+    }
+  }
+}

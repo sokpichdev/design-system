@@ -1,0 +1,60 @@
+{
+  "size": {
+    "$type": "dimension",
+    "icon": {
+      "sm": { "$value": "{core.size.16}" },
+      "md": { "$value": "{core.size.24}" },
+      "lg": { "$value": "{core.size.32}" }
+    },
+    "touchTarget": {
+      "min": { "$value": "{core.size.44}", "$description": "Minimum tappable area (Apple HIG 44pt; Material recommends 48dp)." }
+    },
+    "button": {
+      "height": {
+        "sm": { "$value": "{core.size.32}" },
+        "md": { "$value": "{core.size.44}" },
+        "lg": { "$value": "{core.size.52}" }
+      }
+    }
+  },
+  "radius": {
+    "$type": "dimension",
+    "none": { "$value": "{core.radius.none}" },
+    "xs":   { "$value": "{core.radius.xs}" },
+    "sm":   { "$value": "{core.radius.sm}" },
+    "md":   { "$value": "{core.radius.md}" },
+    "lg":   { "$value": "{core.radius.lg}" },
+    "xl":   { "$value": "{core.radius.xl}" },
+    "full": { "$value": "{core.radius.full}" },
+    "control": { "$value": "{core.radius.md}", "$description": "Buttons, text fields." },
+    "card":    { "$value": "{core.radius.lg}" },
+    "sheet":   { "$value": "{core.radius.xl}" }
+  },
+  "borderWidth": {
+    "$type": "dimension",
+    "hairline": { "$value": "{core.borderWidth.thin}" },
+    "regular":  { "$value": "{core.borderWidth.thin}" },
+    "strong":   { "$value": "{core.borderWidth.medium}" },
+    "focus":    { "$value": "{core.borderWidth.medium}" }
+  },
+  "opacity": {
+    "$type": "number",
+    "disabled": { "$value": "{core.opacity.38}" },
+    "pressed":  { "$value": "{core.opacity.16}" },
+    "hover":    { "$value": "{core.opacity.8}" }
+  },
+  "duration": {
+    "$type": "duration",
+    "instant": { "$value": "{core.duration.instant}" },
+    "fast":    { "$value": "{core.duration.100}" },
+    "normal":  { "$value": "{core.duration.200}" },
+    "slow":    { "$value": "{core.duration.300}" }
+  },
+  "elevation": {
+    "$type": "shadow",
+    "none": { "$value": "{core.shadow.none}" },
+    "sm":   { "$value": "{core.shadow.100}" },
+    "md":   { "$value": "{core.shadow.200}" },
+    "lg":   { "$value": "{core.shadow.300}" }
+  }
+}

@@ -1,0 +1,29 @@
+# Node
+node_modules/
+
+# Swift / Xcode
+.build/
+.swiftpm/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+Package.resolved
+
+# Flutter / Dart
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+packages/flutter/build/
+packages/flutter/example/build/
+packages/flutter/pubspec.lock
+*.iml
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
+
+# NOTE: generated token sources are intentionally COMMITTED so apps can consume the repo via
+# SPM / git without running Node:
+#   packages/ios/Sources/*/Generated/
+#   packages/flutter/lib/src/tokens/
