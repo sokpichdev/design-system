@@ -307,6 +307,61 @@ Nothing to configure:
 Need the raw values of one theme (e.g. for a widget or a chart)? `DSColorTheme.dark.bgPrimary` (Swift) or
 `DSColors.dark.bgPrimary` (Flutter).
 
+## Using your own colors
+
+The built-in palette is only a default. You can replace any or all of the colors with your brand's without
+forking the repo. Token **names** stay the same, so your screens don't change; only the values do.
+
+**SwiftUI / UIKit**: call `configure` once at launch, before any UI is created. Use `with(...)` to change
+just the colors you need; anything you leave out keeps the default value:
+
+```swift
+import DesignSystemSwiftUI // or DesignSystemUIKit
+
+@main
+struct MyApp: App {
+    init() {
+        DSColorTheme.configure(
+            light: .light.with(
+                actionPrimaryDefault: DSRGBA(0x7C3AEDFF), // 0xRRGGBBAA
+                actionPrimaryPressed: DSRGBA(0x6D28D9FF),
+                textLink: DSRGBA(0x7C3AEDFF)
+            ),
+            dark: .dark.with(
+                actionPrimaryDefault: DSRGBA(0xA78BFAFF),
+                actionPrimaryPressed: DSRGBA(0x8B5CF6FF),
+                textLink: DSRGBA(0xC4B5FDFF)
+            )
+        )
+    }
+    var body: some Scene { WindowGroup { ContentView() } }
+}
+```
+
+After this, `Color.ds.*` and `UIColor.ds.*` return your colors everywhere (the call covers both SwiftUI and
+UIKit). For a completely different palette, build a theme with `DSColorTheme(name:bgPrimary:…)`. To read the
+active values, use `DSColorTheme.configuredLight` / `configuredDark`.
+
+**Flutter**: copy a default set with `copyWith` and build the theme from it:
+
+```dart
+final light = DSColors.light.copyWith(
+  actionPrimaryDefault: const Color(0xFF7C3AED),
+  actionPrimaryPressed: const Color(0xFF6D28D9),
+);
+final dark = DSColors.dark.copyWith(actionPrimaryDefault: const Color(0xFFA78BFA));
+
+MaterialApp(
+  theme: DSTheme.fromColors(light, Brightness.light),
+  darkTheme: DSTheme.fromColors(dark, Brightness.dark),
+);
+```
+
+`context.dsColors.*` and the stock Material widgets (via `ColorScheme`) then use your colors.
+
+> The default palette is tested for WCAG AA contrast. Your own colors are not, so check that text stays
+> readable on your new backgrounds (e.g. `textOnAction` on `actionPrimaryDefault`).
+
 ## Custom fonts
 
 Out of the box everything uses the **system font** (SF Pro on iOS, Roboto on Android) with the sizes,
@@ -336,8 +391,9 @@ See [docs/MIGRATION.md](docs/MIGRATION.md) for a screen-by-screen approach.
 
 **A value I need doesn't exist.** Open an issue describing the use case. Please avoid reaching into `DSCore`.
 
-**Can I use my own brand colors?** Fork the repo and change the values in `tokens/core/` — all platforms
-regenerate from them (see [CONTRIBUTING.md](CONTRIBUTING.md)). Built-in multi-brand support is planned.
+**Can I use my own brand colors?** Yes. Override any color at app launch, with no fork needed. See
+[Using your own colors](#using-your-own-colors). To change the default palette for *every* app, change
+`tokens/core/` instead (see [CONTRIBUTING.md](CONTRIBUTING.md)).
 
 **Android (Compose / XML) or React Native?** Planned; the build is designed for it
 ([docs/ADDING_A_PLATFORM.md](docs/ADDING_A_PLATFORM.md)). Contributions welcome.

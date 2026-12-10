@@ -79,6 +79,32 @@ struct ThemeTests {
     }
 }
 
+@Suite("Custom palettes")
+struct CustomPaletteTests {
+    @Test func withReplacesOnlyGivenColors() {
+        let brand = DSRGBA(0x7C3AEDFF)
+        let theme = DSColorTheme.light.with(name: "brand-light", actionPrimaryDefault: brand)
+        #expect(theme.name == "brand-light")
+        #expect(theme.actionPrimaryDefault == brand)
+        let changed = zip(theme.allColors, DSColorTheme.light.allColors).filter { $0.value != $1.value }
+        #expect(changed.map(\.0.name) == ["actionPrimaryDefault"])
+    }
+
+    @Test func withNoArgumentsIsIdentity() {
+        #expect(DSColorTheme.dark.with() == DSColorTheme.dark)
+    }
+
+    // Uses a private store so it never races with UI-layer tests that configure the shared palette.
+    @Test func storeDefaultsAndUpdates() {
+        let store = DSColorThemeStore()
+        #expect(store.get().light == .light)
+        #expect(store.get().dark == .dark)
+        let custom = DSColorTheme.light.with(name: "custom")
+        store.set(light: custom, dark: .dark)
+        #expect(store.get().light == custom)
+    }
+}
+
 @Suite("WCAG AA contrast (4.5:1 for text)")
 struct ContrastTests {
     static func luminance(_ c: DSRGBA) -> Double {

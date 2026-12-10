@@ -6,6 +6,17 @@ versioning: [SemVer](https://semver.org/) — see README › Versioning.
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-10
+### Added
+- iOS: apps can use their own colors without forking. `DSColorTheme.configure(light:dark:)` replaces the
+  palette behind `Color.ds` / `UIColor.ds` app-wide, and `DSColorTheme.with(...)` copies a theme while
+  changing only the given colors. Also `configuredLight` / `configuredDark` / `resetConfiguration()`.
+- README "Using your own colors" (iOS + Flutter) and an AI-agent rule for brand colors.
+
+### Changed
+- `DSSwiftUIColors.standard` / `DSUIKitColors.standard` are now computed from the configured themes
+  (they were `static let`). Code that only reads them is unaffected.
+
 ## [1.1.0] - 2026-12-10
 ### Added
 - Swift `DSColorTheme.allColors`; Flutter `DSColors.toMap()` and `all` maps on every token class.
