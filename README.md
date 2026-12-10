@@ -321,14 +321,17 @@ export function WelcomeCard() {
 | --- | --- | --- |
 | [**iOS catalog**](examples/ios) | Every token (colors light/dark, typography, spacing, radius, elevation), a sample screen in **SwiftUI** and the same screen in **UIKit**, a light/dark switch and a Dynamic Type preview | Open `examples/ios/DesignSystemCatalog.xcodeproj` ▸ Run |
 | [**Flutter catalog**](packages/flutter/example) | The same catalog and sample screen in Flutter, with theme-mode and text-scale switches | `cd packages/flutter/example && flutter run` |
+| [**React Native catalog**](packages/react-native/example) | The same catalog and sample screen in React Native (Expo), with a light/dark switch and a **brand colors** toggle that shows `DSThemeProvider` overrides | `cd packages/react-native/example && npm ci && npm run ios` |
 
-Both use the package straight from this repo, so they always show the current tokens. The sample screens
+All three use the package straight from this repo, so they always show the current tokens. The sample screens
 contain **no literal colors, sizes or fonts**. They're a good template for your own screens, and a good
 reference to point an AI agent at.
 
 <p align="center">
   <img src="docs/images/ios-typography.png" width="200" alt="Typography catalog">
   <img src="docs/images/ios-uikit-dark.png" width="200" alt="UIKit sample screen, dark">
+  <img src="docs/images/rn-sample-brand.png" width="200" alt="React Native sample screen with brand colors">
+  <img src="docs/images/rn-colors.png" width="200" alt="React Native color catalog">
 </p>
 
 ## Available tokens

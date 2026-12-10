@@ -5,6 +5,10 @@ All notable changes to this project are documented here. One version applies to 
 versioning: [SemVer](https://semver.org/) — see README › Versioning.
 
 ## [Unreleased]
+### Added
+- React Native catalog example (`packages/react-native/example`, Expo SDK 58): sample screen, colors,
+  typography and layout tabs, light/dark switch and a brand-colors toggle (`DSThemeProvider` overrides).
+  CI typechecks, tests and Metro-bundles it; `scripts/screenshots-react-native.sh` refreshes README images.
 
 ## [1.2.0] - 2026-12-10
 ### Added
