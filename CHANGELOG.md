@@ -6,6 +6,13 @@ versioning: [SemVer](https://semver.org/) — see README › Versioning.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-10
+### Added
+- Swift `DSColorTheme.allColors`; Flutter `DSColors.toMap()` and `all` maps on every token class.
+- iOS catalog example app (SwiftUI + UIKit) and a matching Flutter catalog example.
+- README: why use it, AI-assisted development, screenshots; `docs/AI_AGENTS.md` rules for app repos.
+- CI builds the iOS catalog.
+
 ## [1.0.0] - 2026-12-10
 ### Changed
 - First stable release: token names and the Swift/Flutter APIs are now covered by SemVer.
