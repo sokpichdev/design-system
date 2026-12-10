@@ -1,0 +1,49 @@
+{
+  "name": "@sokpichdev/design-system-react-native",
+  "version": "1.2.0",
+  "description": "Design tokens for React Native: colors (light/dark), spacing, sizes, radius, typography, elevation, motion.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sokpichdev/design-system.git",
+    "directory": "packages/react-native"
+  },
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "react-native": "src/index.ts",
+  "source": "src/index.ts",
+  "files": [
+    "lib",
+    "src",
+    "!src/**/__tests__"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "jest",
+    "prepack": "npm run build"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-native": ">=0.72"
+  },
+  "jest": {
+    "preset": "@react-native/jest-preset",
+    "testMatch": [
+      "<rootDir>/src/**/__tests__/**/*.test.ts?(x)"
+    ]
+  },
+  "devDependencies": {
+    "@react-native/babel-preset": "0.89.0",
+    "@react-native/jest-preset": "0.89.0",
+    "@testing-library/react-native": "14.1.1",
+    "@types/jest": "30.0.0",
+    "@types/react": "19.3.3",
+    "jest": "30.5.2",
+    "react": "19.3.1",
+    "react-native": "0.89.0",
+    "test-renderer": "1.3.3",
+    "typescript": "5.9.3"
+  }
+}

@@ -3,6 +3,7 @@ import swiftTokens from './swift-tokens.mjs';
 import swiftui from './swiftui.mjs';
 import uikit from './uikit.mjs';
 import flutter from './flutter.mjs';
+import reactNative from './react-native.mjs';
 import docs from './docs.mjs';
 
-export const platforms = [swiftTokens, swiftui, uikit, flutter, docs];
+export const platforms = [swiftTokens, swiftui, uikit, flutter, reactNative, docs];

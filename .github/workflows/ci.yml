@@ -71,10 +71,30 @@ jobs:
       - run: flutter test
         working-directory: packages/flutter/example
 
+  react-native:
+    name: React Native
+    needs: tokens
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/react-native
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: packages/react-native/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - name: npm pack (builds lib/)
+        run: npm pack --dry-run
+
   release:
     name: Release
     if: startsWith(github.ref, 'refs/tags/v')
-    needs: [tokens, ios, flutter]
+    needs: [tokens, ios, flutter, react-native]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -90,7 +110,15 @@ jobs:
           VERSION="${GITHUB_REF_NAME#v}"
           awk -v v="$VERSION" '/^## \[/{p = index($0, "[" v "]") > 0; next} p' CHANGELOG.md > release-notes.md
           test -s release-notes.md || echo "See CHANGELOG.md" > release-notes.md
+      - name: Pack React Native package
+        working-directory: packages/react-native
+        run: |
+          npm ci
+          TGZ=$(npm pack --silent | tail -1)
+          mv "$TGZ" "$GITHUB_WORKSPACE/design-system-react-native.tgz"
       - name: Create GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "${GITHUB_REF_NAME}" --title "${GITHUB_REF_NAME}" --notes-file release-notes.md --verify-tag
+        run: |
+          gh release create "${GITHUB_REF_NAME}" --title "${GITHUB_REF_NAME}" --notes-file release-notes.md --verify-tag \
+            design-system-react-native.tgz

@@ -53,6 +53,8 @@ Android Views (XML) is a second module (`android-xml.mjs`) writing `values/ds_*.
 
 ## Example: React Native
 
+> **Implemented** in `build/platforms/react-native.mjs` + `packages/react-native/`; use it as a working reference.
+
 1. `build/platforms/react-native.mjs`: emit TypeScript into `packages/react-native/src/tokens/`:
    - `spacing.ts` etc.: `export const spacing = { md: 16 } as const;` (unitless numbers = dp)
    - `typography.ts`: `{ fontSize, lineHeight, fontWeight: '600', letterSpacing }` (RN `TextStyle`; omit `fontFamily` for "System")

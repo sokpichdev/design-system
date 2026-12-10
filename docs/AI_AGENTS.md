@@ -30,8 +30,9 @@ Token reference: https://github.com/sokpichdev/design-system/blob/main/docs/TOKE
 - Interactive elements must be at least `size.touchTarget.min` (44 pt).
 - Colors adapt to dark mode automatically; never branch on light/dark yourself.
 - Brand colors are set in ONE place at app launch (`DSColorTheme.configure(light:dark:)` on iOS,
-  `DSTheme.fromColors(DSColors.light.copyWith(...), ...)` on Flutter). UI code still uses only `Color.ds.*` /
-  `UIColor.ds.*` / `context.dsColors.*`. Never hard-code a brand color in a screen.
+  `DSTheme.fromColors(DSColors.light.copyWith(...), ...)` on Flutter, `<DSThemeProvider colors={...}>` on
+  React Native). UI code still uses only `Color.ds.*` / `UIColor.ds.*` / `context.dsColors.*` / `useDSColors()`.
+  Never hard-code a brand color in a screen.
 
 ### Choosing tokens
 - Backgrounds: `bgPrimary` (screen), `bgSecondary` (cards, grouped), `bgTertiary` (nested), `bgOverlay` (scrims)
@@ -60,6 +61,12 @@ Token reference: https://github.com/sokpichdev/design-system/blob/main/docs/TOKE
 - Spacing: `EdgeInsets.all(DSSpacing.md)`, `SizedBox(height: DSSpacing.stackMd)` · Radius: `BorderRadius.circular(DSRadius.card)`
 - Shadow: `boxShadow: DSElevation.sm`
 
+### React Native (import from '@sokpichdev/design-system-react-native')
+- Color: `const colors = useDSColors();` then `colors.textPrimary` (never `DSColors.light.*` in components; it ignores dark mode)
+- Text: `<DSText variant="bodyMd" color="textSecondary">` or `style={[DSTypography.bodyMd, { color: colors.textPrimary }]}`
+- Spacing: `padding: DSSpacing.md`, `gap: DSSpacing.stackMd` · Radius: `borderRadius: DSRadius.card`
+- Shadow: `style={[styles.card, DSElevation.sm]}` · Animation: `duration: DSDuration.normal`
+
 ### Before finishing UI work
 - Build the project; an unknown token name is a compile error, so fix it rather than replacing it with a literal.
 - Search your diff for literal values (`#`, `Color(0x`, `Color(red:`, `.padding(<number>)`, `fontSize:`) and replace them with tokens.
@@ -75,4 +82,5 @@ Token reference: https://github.com/sokpichdev/design-system/blob/main/docs/TOKE
 - **Lint for literals** so violations fail CI no matter who (or what) wrote them:
   - iOS (SwiftLint `custom_rules`): forbid `Color\(red:`, `UIColor\(red:`, `#colorLiteral`, `\.padding\(\d`, `systemFont\(ofSize:` outside an allow-list.
   - Flutter: a CI grep for `Color\(0x`, `EdgeInsets\.all\(\d`, `fontSize:` in `lib/`, or a `custom_lint` rule.
+  - React Native: ESLint `no-restricted-syntax` / a CI grep for `'#[0-9a-fA-F]{3,8}'`, `fontSize: \d`, `padding: \d` in `src/`.
 - **Keep the version pinned** and upgrade deliberately; the agent's code keeps referring to the same names.

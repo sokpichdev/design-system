@@ -4,15 +4,16 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![iOS 15+](https://img.shields.io/badge/iOS-15%2B-black)
 ![Flutter 3.32+](https://img.shields.io/badge/Flutter-3.32%2B-02569B)
+![React Native 0.72+](https://img.shields.io/badge/React%20Native-0.72%2B-61DAFB)
 
 Design tokens for mobile apps — **colors, spacing, sizes, radius, typography, elevation, motion** — for
-**SwiftUI**, **UIKit** and **Flutter**, generated from one shared source so every platform looks the same.
+**SwiftUI**, **UIKit**, **Flutter** and **React Native**, generated from one shared source so every platform looks the same.
 
 - 🎨 Semantic names (`textPrimary`, `spacing.md`, `bodyMd`) instead of magic numbers
 - 🌗 Light & dark mode built in — colors switch automatically
-- 🔠 Dynamic Type on iOS, Material 3 theme on Flutter
+- 🔠 Dynamic Type on iOS, Material 3 theme on Flutter, system font scaling on React Native
 - ♿ Default palette meets WCAG AA contrast (checked by tests)
-- 📦 Plain Swift Package / Dart package — no Node or build step needed to use it
+- 📦 Plain Swift Package / Dart package / npm tarball — no build step needed to use it
 
 > **Note:** the default palette is a neutral starting point (blue primary, gray neutrals, system font).
 > Token *names* are the stable API; brand values may be refined in patch releases.
@@ -26,7 +27,7 @@ Design tokens for mobile apps — **colors, spacing, sizes, radius, typography, 
 <p align="center"><sub>Same tokens, same screen: SwiftUI light · SwiftUI dark · color catalog · Flutter. See <a href="#examples">Examples</a>.</sub></p>
 
 **Contents:** [Why use it](#why-use-it) · [AI-assisted development](#built-for-ai-assisted-development) ·
-[Install](#install) · [SwiftUI](#swiftui) · [UIKit](#uikit) · [Flutter](#flutter) · [Examples](#examples) ·
+[Install](#install) · [SwiftUI](#swiftui) · [UIKit](#uikit) · [Flutter](#flutter) · [React Native](#react-native) · [Examples](#examples) ·
 [Available tokens](#available-tokens) · [Dark mode](#dark-mode) · [Fonts](#custom-fonts) · [Versioning](#versioning) · [FAQ](#faq)
 
 ---
@@ -122,6 +123,18 @@ dependencies:
 ```
 
 Then `flutter pub get`. Requires Flutter 3.32+ / Dart 3.8+.
+
+### React Native
+
+Each release attaches a ready-built package to its [GitHub release](https://github.com/sokpichdev/design-system/releases).
+Install it by URL (works with npm, yarn and pnpm; Expo too):
+
+```sh
+npm install https://github.com/sokpichdev/design-system/releases/download/v1.2.0/design-system-react-native.tgz
+```
+
+The version is in the URL, so upgrading = changing the tag. Requires React Native 0.72+ / React 18+.
+No native code, so no `pod install` or rebuild.
 
 ---
 
@@ -260,6 +273,48 @@ A runnable demo lives in [`packages/flutter/example`](packages/flutter/example).
 
 ---
 
+## React Native
+
+```tsx
+import { View, Pressable } from 'react-native';
+import { DSRadius, DSSize, DSSpacing, DSText, useDSColors } from '@sokpichdev/design-system-react-native';
+
+export function WelcomeCard() {
+  const colors = useDSColors(); // follows light/dark automatically
+  return (
+    <View style={{ padding: DSSpacing.md, gap: DSSpacing.stackMd, borderRadius: DSRadius.card, backgroundColor: colors.bgSecondary }}>
+      <DSText variant="titleLg">Welcome back</DSText>
+      <DSText variant="bodyMd" color="textSecondary">Here's what's new today.</DSText>
+
+      <Pressable
+        style={({ pressed }) => ({
+          minHeight: DSSize.buttonHeightMd,
+          borderRadius: DSRadius.control,
+          alignItems: 'center',
+          justifyContent: 'center',
+          backgroundColor: pressed ? colors.actionPrimaryPressed : colors.actionPrimaryDefault,
+        })}
+      >
+        <DSText variant="label" color="textOnAction">Continue</DSText>
+      </Pressable>
+    </View>
+  );
+}
+```
+
+| API | Example |
+| --- | --- |
+| Colors | `useDSColors().textPrimary` (hook, light/dark aware) · `DSColors.light.textPrimary` (raw) |
+| Text | `<DSText variant="bodyMd" color="textSecondary">` or `style={[DSTypography.bodyMd, { color }]}` |
+| Spacing / sizes | `DSSpacing.md`, `DSSize.iconMd`, `DSRadius.card`, `DSBorderWidth.regular` (numbers, dp) |
+| Shadows | `style={DSElevation.sm}` (iOS `shadow*` + Android `elevation`) |
+| Durations | `DSDuration.normal` (ms, for `Animated` / Reanimated) |
+| Theme | `<DSThemeProvider>` (optional): brand colors, force light/dark · `useDSTheme().scheme` |
+
+`DSThemeProvider` is optional. Without it, `useDSColors()` follows the device's light/dark setting.
+
+---
+
 ## Examples
 
 | Example | What it shows | Run it |
@@ -303,9 +358,11 @@ Nothing to configure:
   `.preferredColorScheme` / `overrideUserInterfaceStyle` you set.
 - **Flutter** — pass both `theme: DSTheme.light()` and `darkTheme: DSTheme.dark()`; `context.dsColors`
   returns the active set. Force one with `themeMode: ThemeMode.dark`.
+- **React Native** — `useDSColors()` follows the device setting. Force one with
+  `<DSThemeProvider colorScheme="dark">`.
 
 Need the raw values of one theme (e.g. for a widget or a chart)? `DSColorTheme.dark.bgPrimary` (Swift) or
-`DSColors.dark.bgPrimary` (Flutter).
+`DSColors.dark.bgPrimary` (Flutter, React Native).
 
 ## Using your own colors
 
@@ -359,6 +416,28 @@ MaterialApp(
 
 `context.dsColors.*` and the stock Material widgets (via `ColorScheme`) then use your colors.
 
+**React Native**: wrap the app in `DSThemeProvider` and pass only the colors you change:
+
+```tsx
+import { DSThemeProvider, type DSColorOverrides } from '@sokpichdev/design-system-react-native';
+
+const brand: DSColorOverrides = {
+  light: { actionPrimaryDefault: '#7C3AED', actionPrimaryPressed: '#6D28D9' },
+  dark: { actionPrimaryDefault: '#A78BFA' },
+};
+
+export default function App() {
+  return (
+    <DSThemeProvider colors={brand}>
+      <RootNavigator />
+    </DSThemeProvider>
+  );
+}
+```
+
+`useDSColors()` and `DSText` then use your colors. Outside React (e.g. a React Navigation theme), use
+`resolveDSColors('dark', brand)`.
+
 > The default palette is tested for WCAG AA contrast. Your own colors are not, so check that text stays
 > readable on your new backgrounds (e.g. `textOnAction` on `actionPrimaryDefault`).
 
@@ -382,7 +461,8 @@ One version number covers every platform. Releases follow [SemVer](https://semve
 | **Minor** `1.x.0` | New tokens or helpers. No code changes. |
 | **Major** `x.0.0` | Tokens renamed or removed. See [CHANGELOG.md](CHANGELOG.md) for the migration. |
 
-Pin a tag (`from: "1.0.0"` in SwiftPM, `ref: v1.0.0` in Flutter) and upgrade deliberately.
+Pin a tag (`from: "1.0.0"` in SwiftPM, `ref: v1.0.0` in Flutter, `/download/v1.2.0/` in the React Native URL)
+and upgrade deliberately.
 
 ## FAQ
 
@@ -395,7 +475,7 @@ See [docs/MIGRATION.md](docs/MIGRATION.md) for a screen-by-screen approach.
 [Using your own colors](#using-your-own-colors). To change the default palette for *every* app, change
 `tokens/core/` instead (see [CONTRIBUTING.md](CONTRIBUTING.md)).
 
-**Android (Compose / XML) or React Native?** Planned; the build is designed for it
+**Native Android (Compose / XML)?** Planned; the build is designed for it
 ([docs/ADDING_A_PLATFORM.md](docs/ADDING_A_PLATFORM.md)). Contributions welcome.
 
 ## Contributing
