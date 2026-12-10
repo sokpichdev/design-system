@@ -41,6 +41,11 @@ jobs:
             -destination "platform=iOS Simulator,id=$UDID" \
             -derivedDataPath "$RUNNER_TEMP/dd" | tail -50
           test ${PIPESTATUS[0]} -eq 0
+      - name: Build iOS catalog example
+        run: |
+          xcodebuild build -project examples/ios/DesignSystemCatalog.xcodeproj -scheme DesignSystemCatalog \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/dd-catalog" \
+            CODE_SIGNING_ALLOWED=NO -quiet
 
   flutter:
     name: Flutter
