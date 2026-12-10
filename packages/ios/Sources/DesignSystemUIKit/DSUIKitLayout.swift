@@ -6,6 +6,8 @@
 //
 
 #if canImport(UIKit)
+import DesignSystemFonts
+import DesignTokens
 import UIKit
 
 public extension CGFloat {

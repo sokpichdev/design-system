@@ -10,3 +10,4 @@ for (const p of platforms) {
     console.log(`removed ${out}`);
   }
 }
+console.log('\nGenerated sources removed. `swift build` and `flutter analyze/test` will FAIL until you run `npm run build`.');

@@ -5,6 +5,8 @@
 //  Created by Sok Pich on 10/12/2026.
 //
 
+import DesignSystemFonts
+import DesignTokens
 import SwiftUI
 
 extension DSDynamicTypeStyle {
