@@ -17,8 +17,64 @@ Design tokens for mobile apps — **colors, spacing, sizes, radius, typography, 
 > **Note:** the default palette is a neutral starting point (blue primary, gray neutrals, system font).
 > Token *names* are the stable API; brand values may be refined in patch releases.
 
-**Contents:** [Install](#install) · [SwiftUI](#swiftui) · [UIKit](#uikit) · [Flutter](#flutter) ·
+<p align="center">
+  <img src="docs/images/ios-sample-light.png" width="200" alt="iOS sample screen, light">
+  <img src="docs/images/ios-sample-dark.png" width="200" alt="iOS sample screen, dark">
+  <img src="docs/images/ios-colors.png" width="200" alt="Color tokens, light and dark values">
+  <img src="docs/images/flutter-sample-light.png" width="200" alt="Flutter sample screen">
+</p>
+<p align="center"><sub>Same tokens, same screen: SwiftUI light · SwiftUI dark · color catalog · Flutter. See <a href="#examples">Examples</a>.</sub></p>
+
+**Contents:** [Why use it](#why-use-it) · [AI-assisted development](#built-for-ai-assisted-development) ·
+[Install](#install) · [SwiftUI](#swiftui) · [UIKit](#uikit) · [Flutter](#flutter) · [Examples](#examples) ·
 [Available tokens](#available-tokens) · [Dark mode](#dark-mode) · [Fonts](#custom-fonts) · [Versioning](#versioning) · [FAQ](#faq)
+
+---
+
+## Why use it
+
+Most mobile codebases end up with `Color(hex: "#2563EB")` in one file, `.blue` in another, `padding(15)` here
+and `padding(16)` there, and a dark mode that half works. This repo replaces those values with **one named
+vocabulary** that every screen, every platform and every teammate shares.
+
+| Without a design system | With this package |
+| --- | --- |
+| Hex codes and magic numbers copied between screens | `Color.ds.textPrimary`, `.dsPadding(.md)`, `DSTypography.bodyMd` |
+| Dark mode needs a second set of colors per screen | Every color is light/dark aware; nothing to wire up |
+| iOS and Android/Flutter drift apart | The same token names and values on every platform, built from one source |
+| "Is this gray `#6B7280` or `#6B7281`?" in code review | Reviewers check *meaning* (`textSecondary`), not values |
+| Rebranding means search-and-replace across apps | Change `tokens/core`, release, bump the version: every app updates |
+| Accessibility is checked by hand, if at all | Text styles scale with Dynamic Type; the palette's contrast is tested in CI |
+
+**What it helps you with, concretely:**
+- **Build screens faster.** Pick from a short menu (`sm` `md` `lg`, `bodyMd`, `actionPrimaryDefault`) instead of deciding values each time.
+- **Stay consistent without policing.** Spacing, radius and type follow one scale, so screens line up even when built by different people.
+- **Ship dark mode and Dynamic Type for free.** Both come from the tokens, not from per-screen work.
+- **Adopt it gradually.** It changes nothing until you use a token, so you can migrate one screen at a time ([guide](docs/MIGRATION.md)).
+- **Upgrade safely.** One SemVer version for all platforms; renames only happen in major releases, listed in the [changelog](CHANGELOG.md).
+
+## Built for AI-assisted development
+
+Coding agents (Claude Code, Cursor, Copilot, Codex …) write a lot of mobile UI now, and they make the same
+mistakes humans do, only faster: invented hex colors, one-off paddings, fonts that ignore Dynamic Type, dark
+mode forgotten. A token package gives the agent **guardrails it can't easily drift out of**:
+
+- **A small, named vocabulary.** "Use `Color.ds.feedbackError` and `.dsPadding(.md)`" is a far easier instruction
+  to follow than "match the brand red and our spacing". The agent picks from a list instead of guessing values.
+- **The compiler catches made-up tokens.** Tokens are typed constants, so a token the agent invents
+  (`Color.ds.errorRed`) fails to build, and the agent sees the error and fixes it. A wrong hex string would compile
+  and slip through to review.
+- **One prompt, every platform.** Names are identical in SwiftUI, UIKit and Flutter, so the same instruction
+  ("title uses `titleLg`, padding `md`, background `bgSecondary`") produces matching screens in each codebase.
+- **Machine-readable reference.** [docs/TOKENS.md](docs/TOKENS.md) (generated, always current) and the
+  DTCG JSON in [`tokens/`](tokens) let an agent look up exactly what exists instead of hallucinating it.
+- **Mechanical review.** "No literal colors, sizes or fonts in UI code" is a rule you can grep or lint for,
+  so agent output can be checked automatically before a human reads it.
+- **Design changes don't need a re-prompt.** When the palette or scale changes, you bump the package version.
+  The code the agent wrote keeps referring to the same names and picks up the new values.
+
+**Get started:** copy the ready-made rules from [docs/AI_AGENTS.md](docs/AI_AGENTS.md) into your app repo's
+`AGENTS.md` / `CLAUDE.md` / `.cursor/rules`, so every agent session follows the design system by default.
 
 ---
 
@@ -203,6 +259,22 @@ class HomePage extends StatelessWidget {
 A runnable demo lives in [`packages/flutter/example`](packages/flutter/example).
 
 ---
+
+## Examples
+
+| Example | What it shows | Run it |
+| --- | --- | --- |
+| [**iOS catalog**](examples/ios) | Every token (colors light/dark, typography, spacing, radius, elevation), a sample screen in **SwiftUI** and the same screen in **UIKit**, a light/dark switch and a Dynamic Type preview | Open `examples/ios/DesignSystemCatalog.xcodeproj` ▸ Run |
+| [**Flutter catalog**](packages/flutter/example) | The same catalog and sample screen in Flutter, with theme-mode and text-scale switches | `cd packages/flutter/example && flutter run` |
+
+Both use the package straight from this repo, so they always show the current tokens. The sample screens
+contain **no literal colors, sizes or fonts**. They're a good template for your own screens, and a good
+reference to point an AI agent at.
+
+<p align="center">
+  <img src="docs/images/ios-typography.png" width="200" alt="Typography catalog">
+  <img src="docs/images/ios-uikit-dark.png" width="200" alt="UIKit sample screen, dark">
+</p>
 
 ## Available tokens
 
