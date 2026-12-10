@@ -28,12 +28,12 @@ const cell = (s) => (s ?? '').replace(/\|/g, '\\|');
 const formats = {
   'docs/tokens-md': ({ dictionary, options }) => {
     const out = [`<!-- ${header('').replace(/^ /gm, '').replace(/\n/g, ' ')} -->`, '', '# Token reference', '',
-      'Semantic tokens only — these are the public API. Dimensions are points (iOS) / logical pixels (Flutter).', ''];
+      'Semantic tokens only — these are the public API. Dimensions are points (iOS) / logical pixels (Flutter, React Native).', ''];
 
     const themes = options.themes;
     const colors = colorsByTheme[themes[0]];
     out.push('## Colors', '',
-      'SwiftUI `Color.ds.<name>` · UIKit `UIColor.ds.<name>` · Flutter `context.dsColors.<name>`', '',
+      'SwiftUI `Color.ds.<name>` · UIKit `UIColor.ds.<name>` · Flutter `context.dsColors.<name>` · React Native `useDSColors().<name>`', '',
       `| Name | ${themes.map(pascal).join(' | ')} | Description |`,
       `| --- | ${themes.map(() => '---').join(' | ')} | --- |`);
     colors.forEach((t, i) => {
@@ -43,7 +43,7 @@ const formats = {
     for (const [category, tokens] of groupByCategory(dictionary.allTokens.filter(isUnthemedSemantic))) {
       const type = `DS${pascal(category)}`;
       out.push('', `## ${pascal(category).replace(/([a-z])([A-Z])/g, '$1 $2')}`, '',
-        `Swift \`${type}.<name>\` (\`.value\` for the raw number) · Flutter \`${type}.<name>\``, '',
+        `Swift \`${type}.<name>\` (\`.value\` for the raw number) · Flutter / React Native \`${type}.<name>\``, '',
         '| Name | Value | Description |', '| --- | --- | --- |');
       for (const t of tokens) out.push(`| \`${memberName(t)}\` | ${display(t)} | ${cell(doc(t))} |`);
     }

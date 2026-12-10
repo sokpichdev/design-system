@@ -1,10 +1,20 @@
 # Changelog
 
 All notable changes to this project are documented here. One version applies to every platform
-(SwiftPM, Flutter, and future packages). Format: [Keep a Changelog](https://keepachangelog.com/),
+(SwiftPM, Flutter, React Native, and future packages). Format: [Keep a Changelog](https://keepachangelog.com/),
 versioning: [SemVer](https://semver.org/) — see README › Versioning.
 
 ## [Unreleased]
+
+## [1.2.0] - 2026-12-10
+### Added
+- React Native package `@sokpichdev/design-system-react-native` (RN 0.72+, no native code): generated
+  TypeScript tokens with the same names as Swift/Flutter (`DSSpacing.md`, `DSTypography.bodyMd`,
+  `DSColors.light.*`, `DSElevation.*` for iOS shadows + Android elevation, `DSDuration.*` in ms),
+  `useDSColors()` / `useDSTheme()` following light/dark, optional `DSThemeProvider` for brand-color overrides
+  and forcing a scheme, `resolveDSColors()`, and a `DSText` component.
+- Release builds attach `design-system-react-native.tgz` to the GitHub release (install by URL).
+- CI job: typecheck, Jest tests (incl. WCAG AA contrast) and `npm pack`.
 
 ## [1.1.1] - 2026-12-10
 ### Added

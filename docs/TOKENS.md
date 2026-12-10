@@ -2,11 +2,11 @@
 
 # Token reference
 
-Semantic tokens only — these are the public API. Dimensions are points (iOS) / logical pixels (Flutter).
+Semantic tokens only — these are the public API. Dimensions are points (iOS) / logical pixels (Flutter, React Native).
 
 ## Colors
 
-SwiftUI `Color.ds.<name>` · UIKit `UIColor.ds.<name>` · Flutter `context.dsColors.<name>`
+SwiftUI `Color.ds.<name>` · UIKit `UIColor.ds.<name>` · Flutter `context.dsColors.<name>` · React Native `useDSColors().<name>`
 
 | Name | Light | Dark | Description |
 | --- | --- | --- | --- |
@@ -42,7 +42,7 @@ SwiftUI `Color.ds.<name>` · UIKit `UIColor.ds.<name>` · Flutter `context.dsCol
 
 ## Size
 
-Swift `DSSize.<name>` (`.value` for the raw number) · Flutter `DSSize.<name>`
+Swift `DSSize.<name>` (`.value` for the raw number) · Flutter / React Native `DSSize.<name>`
 
 | Name | Value | Description |
 | --- | --- | --- |
@@ -56,7 +56,7 @@ Swift `DSSize.<name>` (`.value` for the raw number) · Flutter `DSSize.<name>`
 
 ## Radius
 
-Swift `DSRadius.<name>` (`.value` for the raw number) · Flutter `DSRadius.<name>`
+Swift `DSRadius.<name>` (`.value` for the raw number) · Flutter / React Native `DSRadius.<name>`
 
 | Name | Value | Description |
 | --- | --- | --- |
@@ -73,7 +73,7 @@ Swift `DSRadius.<name>` (`.value` for the raw number) · Flutter `DSRadius.<name
 
 ## Border Width
 
-Swift `DSBorderWidth.<name>` (`.value` for the raw number) · Flutter `DSBorderWidth.<name>`
+Swift `DSBorderWidth.<name>` (`.value` for the raw number) · Flutter / React Native `DSBorderWidth.<name>`
 
 | Name | Value | Description |
 | --- | --- | --- |
@@ -84,7 +84,7 @@ Swift `DSBorderWidth.<name>` (`.value` for the raw number) · Flutter `DSBorderW
 
 ## Opacity
 
-Swift `DSOpacity.<name>` (`.value` for the raw number) · Flutter `DSOpacity.<name>`
+Swift `DSOpacity.<name>` (`.value` for the raw number) · Flutter / React Native `DSOpacity.<name>`
 
 | Name | Value | Description |
 | --- | --- | --- |
@@ -94,7 +94,7 @@ Swift `DSOpacity.<name>` (`.value` for the raw number) · Flutter `DSOpacity.<na
 
 ## Duration
 
-Swift `DSDuration.<name>` (`.value` for the raw number) · Flutter `DSDuration.<name>`
+Swift `DSDuration.<name>` (`.value` for the raw number) · Flutter / React Native `DSDuration.<name>`
 
 | Name | Value | Description |
 | --- | --- | --- |
@@ -105,7 +105,7 @@ Swift `DSDuration.<name>` (`.value` for the raw number) · Flutter `DSDuration.<
 
 ## Elevation
 
-Swift `DSElevation.<name>` (`.value` for the raw number) · Flutter `DSElevation.<name>`
+Swift `DSElevation.<name>` (`.value` for the raw number) · Flutter / React Native `DSElevation.<name>`
 
 | Name | Value | Description |
 | --- | --- | --- |
@@ -116,7 +116,7 @@ Swift `DSElevation.<name>` (`.value` for the raw number) · Flutter `DSElevation
 
 ## Spacing
 
-Swift `DSSpacing.<name>` (`.value` for the raw number) · Flutter `DSSpacing.<name>`
+Swift `DSSpacing.<name>` (`.value` for the raw number) · Flutter / React Native `DSSpacing.<name>`
 
 | Name | Value | Description |
 | --- | --- | --- |
@@ -140,7 +140,7 @@ Swift `DSSpacing.<name>` (`.value` for the raw number) · Flutter `DSSpacing.<na
 
 ## Typography
 
-Swift `DSTypography.<name>` (`.value` for the raw number) · Flutter `DSTypography.<name>`
+Swift `DSTypography.<name>` (`.value` for the raw number) · Flutter / React Native `DSTypography.<name>`
 
 | Name | Value | Description |
 | --- | --- | --- |

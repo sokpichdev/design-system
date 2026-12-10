@@ -1,5 +1,5 @@
 // One semver version for ALL platforms.
-//   node build/version.mjs set 1.2.0     -> writes package.json + packages/flutter/pubspec.yaml
+//   node build/version.mjs set 1.2.0     -> writes every manifest below (root, Flutter, React Native)
 //   node build/version.mjs check v1.2.0  -> fails if any manifest differs from the tag (used by CI on release)
 // SwiftPM has no version field: the git tag IS the Swift package version.
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -14,6 +14,20 @@ const manifests = {
   'packages/flutter/pubspec.yaml': {
     read: (s) => /^version:\s*(\S+)/m.exec(s)[1],
     write: (s, v) => s.replace(/^version:\s*\S+/m, `version: ${v}`),
+  },
+  'packages/react-native/package.json': {
+    read: (s) => JSON.parse(s).version,
+    write: (s, v) => s.replace(/("version":\s*")[^"]+(")/, `$1${v}$2`),
+  },
+  // The lockfile repeats the package version (top level + packages[""]); keep it in sync for `npm ci`.
+  'packages/react-native/package-lock.json': {
+    read: (s) => JSON.parse(s).version,
+    write: (s, v) => {
+      const lock = JSON.parse(s);
+      lock.version = v;
+      lock.packages[''].version = v;
+      return `${JSON.stringify(lock, null, 2)}\n`;
+    },
   },
 };
 
