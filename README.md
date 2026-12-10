@@ -14,8 +14,8 @@ Design tokens for mobile apps — **colors, spacing, sizes, radius, typography, 
 - ♿ Default palette meets WCAG AA contrast (checked by tests)
 - 📦 Plain Swift Package / Dart package — no Node or build step needed to use it
 
-> **Status:** `0.x` — the default palette is a neutral placeholder (blue primary, gray neutrals, system font).
-> Token *names* are the stable part; values may still change in minor releases until `1.0`.
+> **Note:** the default palette is a neutral starting point (blue primary, gray neutrals, system font).
+> Token *names* are the stable API; brand values may be refined in patch releases.
 
 **Contents:** [Install](#install) · [SwiftUI](#swiftui) · [UIKit](#uikit) · [Flutter](#flutter) ·
 [Available tokens](#available-tokens) · [Dark mode](#dark-mode) · [Fonts](#custom-fonts) · [Versioning](#versioning) · [FAQ](#faq)
@@ -27,7 +27,7 @@ Design tokens for mobile apps — **colors, spacing, sizes, radius, typography, 
 ### iOS (Swift Package Manager)
 
 **Xcode:** *File ▸ Add Package Dependencies…* → paste
-`https://github.com/sokpichdev/design-system` → *Up to Next Major Version* from `0.1.0` →
+`https://github.com/sokpichdev/design-system` → *Up to Next Major Version* from `1.0.0` (Xcode's default) →
 add **one** of the libraries to your app target:
 
 | Library | Use when |
@@ -42,7 +42,7 @@ Both UI libraries can be added side by side in mixed apps; each one re-exports `
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/sokpichdev/design-system.git", from: "0.1.0"),
+    .package(url: "https://github.com/sokpichdev/design-system.git", from: "1.0.0"),
 ],
 targets: [
     .target(name: "MyApp", dependencies: [
@@ -62,7 +62,7 @@ dependencies:
     git:
       url: https://github.com/sokpichdev/design-system.git
       path: packages/flutter
-      ref: v0.1.0   # always pin a tag
+      ref: v1.0.0   # always pin a tag
 ```
 
 Then `flutter pub get`. Requires Flutter 3.32+ / Dart 3.8+.
@@ -251,12 +251,11 @@ One version number covers every platform. Releases follow [SemVer](https://semve
 
 | Release | What it means for you |
 | --- | --- |
-| **Patch** `0.1.x` | Values tweaked (a color, a size). No code changes. |
-| **Minor** `0.x.0` | New tokens or helpers. No code changes. |
+| **Patch** `1.0.x` | Values tweaked (a color, a size). No code changes. |
+| **Minor** `1.x.0` | New tokens or helpers. No code changes. |
 | **Major** `x.0.0` | Tokens renamed or removed. See [CHANGELOG.md](CHANGELOG.md) for the migration. |
 
-Pin a tag (`from: "0.1.0"` in SwiftPM, `ref: v0.1.0` in Flutter) and upgrade deliberately.
-Before `1.0`, treat minor releases as potentially visual-changing.
+Pin a tag (`from: "1.0.0"` in SwiftPM, `ref: v1.0.0` in Flutter) and upgrade deliberately.
 
 ## FAQ
 

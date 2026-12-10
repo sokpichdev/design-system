@@ -6,6 +6,11 @@ versioning: [SemVer](https://semver.org/) — see README › Versioning.
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-10
+### Changed
+- First stable release: token names and the Swift/Flutter APIs are now covered by SemVer.
+  Same tokens and values as 0.1.0. SwiftPM: `from: "1.0.0"` (Xcode's default rule); Flutter: `ref: v1.0.0`.
+
 ## [0.1.0] - 2026-12-10
 
 ### Added
