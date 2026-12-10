@@ -13,10 +13,10 @@ import UIKit
 public extension CGFloat {
     /// Spacing constant, e.g. `stack.spacing = .ds(.md)`.
     static func ds(_ spacing: DSSpacing) -> CGFloat { spacing.value }
-    /// Size constant, e.g. `.ds(.iconMd)`.
-    static func ds(_ size: DSSize) -> CGFloat { size.value }
-    /// Radius constant, e.g. `layer.cornerRadius = .ds(.card)`.
-    static func ds(_ radius: DSRadius) -> CGFloat { radius.value }
+    /// Size constant, e.g. `.dsSize(.iconMd)`.
+    static func dsSize(_ size: DSSize) -> CGFloat { size.value }
+    /// Radius constant, e.g. `layer.cornerRadius = .dsRadius(.card)`.
+    static func dsRadius(_ radius: DSRadius) -> CGFloat { radius.value }
 }
 
 public extension UIEdgeInsets {
